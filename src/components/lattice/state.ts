@@ -49,6 +49,19 @@ export interface LatticeState {
    */
   lookX: number;
   lookY: number;
+  /**
+   * A sideways offset of the whole frame, in world units, applied ONLY
+   * on a landscape viewport.
+   *
+   * The hero sets the sphere to the right of the column, where a wide
+   * screen has room for it. A phone has no "beside": there the same
+   * offset would push the object off the edge of the frame, so the
+   * renderer scales this by how wide the viewport is and a portrait
+   * screen gets the sphere centred behind the type instead. It is
+   * separate from `camX` because a tracking shot must not be cancelled
+   * by the reader turning their phone.
+   */
+  shiftX: number;
   /** Yaw applied to the whole lattice, so chapters can turn it. */
   spin: number;
   /**
@@ -140,10 +153,29 @@ export interface LatticeState {
   active: boolean;
 }
 
+/** The numeric pose fields a fresh state takes from the hero. */
+const SEEDED = [
+  "camX",
+  "camY",
+  "camZ",
+  "lookX",
+  "lookY",
+  "shiftX",
+  "spin",
+  "dolly",
+  "swing",
+  "nodeScale",
+  "edgeOpacity",
+  "presence",
+  "corridor",
+  "flow",
+  "glow",
+] as const;
+
 export function createLatticeState(): LatticeState {
-  return {
-    from: "field",
-    to: "field",
+  const state: LatticeState = {
+    from: "globe",
+    to: "globe",
     blend: 1,
 
     camX: 0,
@@ -151,6 +183,7 @@ export function createLatticeState(): LatticeState {
     camZ: 17,
     lookX: 0,
     lookY: 0,
+    shiftX: 0,
     spin: 0,
     dolly: 0,
     swing: 0,
@@ -186,6 +219,21 @@ export function createLatticeState(): LatticeState {
     corridorOwner: null,
     active: true,
   };
+
+  // THE PAGE OPENS ON THE HERO, AND NOTHING EVER APPLIES ITS POSE.
+  // The director treats "top" as already current, so a chapter
+  // change is what moves the rig — and at load there has not been
+  // one. Seeding the state from the hero's own pose is what makes
+  // the first frame the composed one rather than a set of defaults
+  // that happen to be near it.
+  const top = POSES.top;
+  if (top) {
+    for (const key of SEEDED) {
+      const v = top[key];
+      if (v !== undefined) state[key] = v;
+    }
+  }
+  return state;
 }
 
 /**
@@ -213,6 +261,7 @@ export interface LatticePose {
   camZ?: number;
   lookX?: number;
   lookY?: number;
+  shiftX?: number;
   spin?: number;
   /** Camera travel through the chapter, driven by scroll progress. */
   dolly?: number;
@@ -240,21 +289,23 @@ export interface LatticePose {
  */
 export const POSES: Record<string, LatticePose> = {
   top: {
-    formation: "field",
-    camZ: 20,
-    camY: 0.4,
+    formation: "globe",
+    camZ: 25,
+    camY: 0.3,
+    // Beside the column on a wide screen; centred on a narrow one.
+    shiftX: -6.4,
     spin: 0,
     // Every chapter travels. The reader is always moving the camera by
     // moving down the page, which is what makes scrolling feel like it
     // has a consequence rather than like it reveals paragraphs.
-    dolly: 5.5,
-    swing: 0.34,
-    nodeScale: 1.1,
-    edgeOpacity: 0.26,
-    presence: 0.82,
-    corridor: 0.44,
-    flow: 0.55,
-    glow: 1.15,
+    dolly: 4.5,
+    swing: 0.7,
+    nodeScale: 1.2,
+    edgeOpacity: 0.62,
+    presence: 1,
+    corridor: 0.36,
+    flow: 0.7,
+    glow: 1.3,
   },
   position: {
     formation: "field",

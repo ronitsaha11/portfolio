@@ -8,6 +8,7 @@ import { useLenis } from "@/components/providers/LenisProvider";
 import { useLattice } from "@/components/lattice/LatticeDirector";
 import { CommandPalette } from "./CommandPalette";
 import { MobileNav } from "./MobileNav";
+import { ThemeToggle } from "./ThemeToggle";
 import { chapterById, site } from "@/data/site";
 
 /**
@@ -170,6 +171,8 @@ export function SiteNav() {
             >
               Contact
             </button>
+
+            <ThemeToggle className="ml-1" />
 
             <MobileNav onOpenPalette={() => setPaletteOpen(true)} />
           </div>

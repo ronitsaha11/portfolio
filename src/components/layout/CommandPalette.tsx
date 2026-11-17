@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+import { toggleTheme } from "@/lib/theme";
 import { useLenis } from "@/components/providers/LenisProvider";
 import { chapters, site } from "@/data/site";
 import { scenes } from "@/data/scenes";
@@ -27,7 +28,7 @@ interface Entry {
   id: string;
   label: string;
   hint: string;
-  kind: "chapter" | "system" | "link";
+  kind: "chapter" | "system" | "link" | "action";
   href?: string;
 }
 
@@ -67,6 +68,9 @@ export function CommandPalette({
       { id: "li", label: "LinkedIn", hint: "saha-ronit", kind: "link", href: site.linkedin },
       { id: "mail", label: "Email", hint: site.email, kind: "link", href: `mailto:${site.email}` },
       { id: "cv", label: "Open the résumé", hint: "PDF", kind: "link", href: site.resume },
+      // The one entry that changes the page rather than moving through
+      // it. Findable as "theme", "dark", "light", "day" or "night".
+      { id: "pass", label: "Switch the pass — day or night", hint: "Theme · light · dark", kind: "action" },
     ];
 
     return [...chapterEntries, ...repoEntries, ...external];
@@ -91,6 +95,10 @@ export function CommandPalette({
     (entry: Entry | undefined) => {
       if (!entry) return;
       close();
+      if (entry.kind === "action") {
+        toggleTheme();
+        return;
+      }
       if (entry.kind === "link" && entry.href) {
         // A PDF opens in its own tab for the same reason an external
         // link does: replacing the page with a PDF viewer discards the
@@ -244,7 +252,7 @@ export function CommandPalette({
                       className="t-mono w-[1.1rem] shrink-0 text-[0.64rem]"
                       style={{ color: active ? "var(--mark)" : "var(--ink-lo)" }}
                     >
-                      {entry.kind === "link" ? "↗" : "§"}
+                      {entry.kind === "link" ? "↗" : entry.kind === "action" ? "◐" : "§"}
                     </span>
                     <span
                       className="flex-1 truncate text-[0.9rem]"

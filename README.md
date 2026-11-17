@@ -25,7 +25,7 @@ Every number on this site must link to the artifact it was measured from.
 pnpm verify:links
 ```
 
-`scripts/verify-links.mjs` requests all 104 evidence links and fails on anything that is not a
+`scripts/verify-links.mjs` requests all 103 evidence links and fails on anything that is not a
 200. The first gate proves a figure *has* an artifact; only the second proves the artifact is
 still there, and the difference is not academic:
 
@@ -71,6 +71,7 @@ src/
     lattice/      the single 3D system — one canvas, five programs
     layout/       Chapter, SiteNav, CommandPalette, ChapterRail, MobileNav, Footer
     scenes/       SceneStage (the paced case study), SceneActs, DecisionRecordItem
+    plates/       ScenePlate and one drawing per system — see "The plates"
     sections/     Hero, Position, SystemIndex, Method, SourceReading, …
   data/
     types.ts      the evidence layer
@@ -86,6 +87,8 @@ src/
     acts.ts         the project state machine
     sequence.ts     what happens INSIDE an act, element by element
   lib/quality.ts  the four quality tiers and how one is chosen
+  lib/plate.ts    the whole runtime of a plate: one function, two marks
+  lib/theme.ts    the two passes, night and day — and themeScript.ts for the server
   hooks/          useReveal, useInViewOnce, useScrollParallax
 ```
 
@@ -95,10 +98,17 @@ Tokens live in `src/app/globals.css` and nowhere else. A component reads a token
 a colour, a duration or an easing curve. Reduced motion zeroes every duration at the token level,
 so a component cannot opt out by accident.
 
-**There is one palette.** A second full design is a second full set of contrast decisions to keep
-true, and the lattice only really works against a ground darker than anything drawn on it. One
-ground, verified once — which also removed the pre-paint script that used to stamp a stored
-choice, and with it the window where the browser chrome and the page disagreed.
+**There are two passes, and the second is not the first inverted.** Night is the default: a
+dark observatory, where the lattice is light and light adds. Day is the field notebook: bone
+paper and graphite, where the lattice is drawn as ink with ordinary blending, because light
+added to paper is invisible. Every day value was computed against its own four grounds rather
+than derived from the night ones — a darker orange, because the night accent is a light source
+and on paper it has to be a pigment.
+
+The pass is an attribute on `<html>`, stamped by an inline script before the first paint from
+the stored choice. There is no theme context and no provider: a theme held in React state is
+the wrong theme for one frame on every load. Night stays the default even on a light-mode
+machine — the page was composed dark, the choice is one press away, and it is remembered.
 
 - **Type** — Archivo (variable `wdth` axis, and the width is what carries hierarchy),
   Instrument Sans, IBM Plex Mono
@@ -260,7 +270,7 @@ of viewport heights. Measured at 1440×900:
 | TerraMind | 5.6 | 7 |
 | Stealth F.R.I.D.A.Y. | 3.8 | 5 |
 | HealthTrack · EcoShare | 3.6 | 5 |
-| **whole page** | **43.3** | |
+| **whole page** | **44.8** | |
 
 The beat was a third of a viewport and is now a quarter. At a third the six case studies came to
 thirty thousand pixels between them and there were stretches where the only thing changing was
@@ -326,6 +336,35 @@ An act that is not on screen is `opacity: 0` and nothing more. `visibility: hidd
 `display: none` both remove content from the accessibility tree, and an act removed from the
 accessibility tree cannot be reached by a virtual cursor at all.
 
+## The plates
+
+Every case study has a drawn half: one diagram per system, beside the acts, showing the single
+thing that project is about. PratiBimb's is what crosses the gate; Cartograph's is one
+relationship followed from a TypeScript function to a database table; TerraMind's is a raster
+becoming a polygon; Stealth F.R.I.D.A.Y.'s is the line between shared code and mine;
+HealthTrack's is a schedule surviving a reboot; EcoShare's is a listing with exactly one claim.
+
+**A plate has no clock.** The case study already has one number and one cursor derived from it —
+the stage the walk is on. The ladder is lit from that cursor and so is the lattice, so the
+drawing gets the same integer and nothing else (`lib/plate.ts`, about sixty lines). A diagram is
+written in two marks: `data-s="3"` belongs to stage 3, and `data-span="2-8"` exists only while
+the cursor is inside that range. Scroll back a stage and the picture goes back a stage, because
+there is no playhead to be somewhere else.
+
+**At rest the whole system is drawn.** That is what the server renders and what a reader with
+scripting off keeps. A picture that needs a script to be complete is one some readers never get.
+
+**One component, mounted twice, one ever displayed.** Beside the acts in the pinned frame where
+the viewport can hold both, driven by scroll; after the case study in ordinary flow everywhere
+else — a phone, reduced motion — stepped by hand with two 44px controls. Which is shown is
+decided in CSS, so nothing is measured and nothing mounts late, and the hidden one is
+`display: none`, which also keeps it from being announced twice.
+
+**What is real and what is drawn is printed on the plate.** Cartograph's trace is the tool's own
+output on Apache Airflow at commit `9b43d6a`, as published in its README, and says so. PratiBimb's
+three sample rows are that repository's own example. The others are labelled as illustrations.
+None is connected to anything and none prints a number that was not counted somewhere.
+
 ## The lattice
 
 One WebGL canvas for the entire page, and it is the defining element of the
@@ -338,11 +377,12 @@ scrolling reorganises it into whichever shape the current chapter is about.
 Node `i` is the same node in every formation: it travels rather than fading out
 and in, which is the difference between a reorganisation and a crossfade.
 
-Nine formations, one per chapter kind, and each is a shape you can name:
+Ten formations, one per chapter kind, and each is a shape you can name:
 
 | formation | what it is | who uses it |
 |---|---|---|
-| `field` | a jittered crystal in slabs | the hero |
+| `globe` | a surveyed sphere: nine parallels of stations | the hero |
+| `field` | a jittered crystal in slabs | Position |
 | `constellation` | one cluster per system | the index |
 | `pipeline` | a chain of stations with a gate | PratiBimb |
 | `crossstack` | tiers joined across a language boundary | Cartograph |
@@ -468,6 +508,19 @@ because a single pass on a laptop is worthless.
 
 Measured on this machine against `pnpm start`, and reported **twice**, because the two numbers
 answer different questions.
+
+**Current build** — 2026-11-13, median of 5, Lighthouse's headless Chrome against `pnpm start`:
+
+| Category | Score |
+|---|---|
+| Accessibility | **100** (night) · **100** (day, re-run with the stored pass) |
+| Best Practices | **100** |
+| SEO | **100** |
+| Performance | 89 median, range 87–89 |
+
+LCP 3.31 s · **TBT 70 ms** (range 64–91) · CLS 0.024.
+
+The figures below are the earlier passes, kept because they explain how the page got here.
 
 **With the 3D running** — median of 9, Lighthouse's headless Chrome with a real GPU:
 
@@ -602,3 +655,26 @@ at an address that does not resolve.
 value: the hero action, the masthead, the mobile sheet, the contact section and the command
 palette. A `.pdf` href opens in its own tab wherever it appears — see `public/README.md` for why,
 and for how to serve it from somewhere else instead..
+
+## What a link check cannot tell you
+
+Both gates were green for seven weeks while the PratiBimb case study was wrong. It described a
+repository in the second week of its first phase, with no model run and a feasibility matrix of
+twenty unknowns; by then the repository had merged milestones through M21 and ran end to end on
+one machine. Every link on the page still resolved, so `verify:links` passed every time.
+
+**A link that resolves proves the artifact exists. It does not prove the sentence beside it is
+still true.** The figures were re-read against the repositories on 2026-11-13 — commit and
+pull-request counts on three systems, PratiBimb's status and limitation, Cartograph's milestone —
+and readings that were recounted carry that date rather than the old one. There is no gate for
+this yet, and saying so is more honest than implying the two that exist cover it.
+
+Two smaller findings from the same pass, both found by a test rather than by looking:
+
+- **The pre-paint theme script shipped as a syntax error.** Written as four template literals
+  added together, the production minifier folded them and dropped the two in the middle. Nothing
+  visible broke, because the default pass is the fallback for a failed script — it took a test
+  that reloads with a stored choice to find it. It is built with `join` now.
+- **Twelve stage ticks across a phone are eighteen pixels each.** Below what a thumb can hit and
+  below what the accessibility audit allows. On a phone the ticks are a readout and the two
+  arrows beside them are the controls.

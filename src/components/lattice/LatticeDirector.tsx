@@ -147,6 +147,13 @@ export function LatticeDirector({
     }
 
     if (pose.boundaryGroup !== undefined) s.boundaryGroup = pose.boundaryGroup;
+
+    // The frame offset settles on every chapter change, including into
+    // a case study that drives its own camera — otherwise jumping from
+    // the hero straight to a project would leave the whole scene
+    // parked a third of a screen to the right.
+    animate(s, { shiftX: pose.shiftX ?? 0, duration: DUR.pass, ease: EASE.instr });
+
     if (pose.driven) return;
 
     s.chapterProgress = 0;

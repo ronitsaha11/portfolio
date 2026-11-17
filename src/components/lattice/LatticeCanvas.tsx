@@ -7,6 +7,7 @@ import { LatticeScene, type LatticePalette } from "./LatticeScene";
 import { useLattice } from "./LatticeDirector";
 import { useMotionPrefs } from "@/components/providers/MotionPrefsProvider";
 import { PROFILES, pinnedTier, stepDown, stepUp, type QualityTier } from "@/lib/quality";
+import { useTheme } from "@/lib/theme";
 
 /**
  * The one canvas.
@@ -57,7 +58,23 @@ function readPalette(): LatticePalette {
 /** Split so the post-processing bundle only loads on the tier that uses it. */
 const LatticeEffects = lazy(() => import("./LatticeEffects"));
 
+/**
+ * The canvas, keyed by pass.
+ *
+ * Night and day are different drawings of the same geometry — light
+ * added to a dark ground, ink laid on paper — and the difference is
+ * in how every material blends and in which colours the palette
+ * reads. Remounting on the switch is the honest way to do that: it
+ * happens once, on a deliberate press, and it means no material
+ * carries a branch that is evaluated every frame for a choice made
+ * once.
+ */
 export function LatticeCanvas() {
+  const theme = useTheme();
+  return <LatticeCanvasPass key={theme} ink={theme === "day"} />;
+}
+
+function LatticeCanvasPass({ ink }: { ink: boolean }) {
   const { depth, tier: startTier } = useMotionPrefs();
   const { state } = useLattice();
 
@@ -109,7 +126,10 @@ export function LatticeCanvas() {
     setTier((t) => (dir === -1 ? stepDown(t) : stepUp(t)));
   }, []);
 
-  const profile = PROFILES[tier];
+  // The day pass has no full-screen passes. Bloom is light bleeding,
+  // and the backdrop is a glow; neither exists on paper.
+  const base = PROFILES[tier];
+  const profile = ink ? { ...base, bloom: false, atmosphere: false } : base;
 
   /**
    * Read once. There is one palette and it cannot change at runtime, so
@@ -166,7 +186,7 @@ export function LatticeCanvas() {
           }}
         />
 
-        <LatticeScene state={state} profile={profile} palette={palette} />
+        <LatticeScene state={state} profile={profile} palette={palette} ink={ink} />
 
         {profile.bloom ? (
           <Suspense fallback={null}>

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo, Instrument_Sans, IBM_Plex_Mono } from "next/font/google";
 import { MotionPrefsProvider } from "@/components/providers/MotionPrefsProvider";
+import { THEME_SCRIPT } from "@/lib/themeScript";
 import { LenisProvider } from "@/components/providers/LenisProvider";
 import { site } from "@/data/site";
 import { scenes } from "@/data/scenes";
@@ -84,13 +85,14 @@ export const metadata: Metadata = {
   alternates: { canonical: site.url },
 };
 
-/* One palette, so one theme colour and no pre-paint script to stamp a
-   stored choice. Removing the light pass removed a class of bug with
-   it: there is no longer a window in which the browser chrome and the
-   page disagree about which ground they are on. */
+/* The night pass is the default, so its ground is the theme colour
+   the server sends. The pre-paint script in the body corrects the meta
+   tag for a reader who chose the day pass, in the same synchronous
+   step that stamps the attribute — so the browser chrome and the page
+   never disagree about which ground they are on. */
 export const viewport: Viewport = {
   themeColor: "#0B0E0F",
-  colorScheme: "dark",
+  colorScheme: "dark light",
 };
 
 /**
@@ -161,6 +163,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               "document.documentElement.dataset.motion='on'}catch(e){}",
           }}
         />
+        {/* THE PASS, STAMPED BEFORE THE FIRST PAINT. Same reason as the
+            flag above: a theme decided in a React effect is the wrong
+            theme for one frame on every load. */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

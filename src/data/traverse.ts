@@ -43,7 +43,7 @@ export const traverse: Station[] = [
     date: "Jul 2026",
     title: "TerraMind AI",
     detail:
-      "Five days and 90 commits to the first cut, sole author; 116 now, with ruff, mypy and pytest gating every push since August. Specification-first and phase-tracked.",
+      "Five days and 90 commits to the first cut, sole author; 122 now, with ruff, mypy and pytest gating every push since August. Specification-first and phase-tracked.",
     depth: 4,
   },
   {
@@ -65,6 +65,13 @@ export const traverse: Station[] = [
     title: "PratiBimb",
     detail:
       "Smart India Hackathon, ISRO problem statement 26171. A two-person team with a frozen constitution, twenty-five security invariants and a spike protocol that pre-registers its accept criteria — including the one that invalidated our own test plan.",
+    depth: 4,
+  },
+  {
+    date: "Oct–Nov 2026",
+    title: "A prototype that runs, and says how far",
+    detail:
+      "PratiBimb through milestone M21: the extension, a local reasoner on loopback and the execution gate, end to end on one machine and measured there. Still synthetic pages only, still an unadopted visual detector — and the repository says both on its front page.",
     depth: 4,
   },
 ];

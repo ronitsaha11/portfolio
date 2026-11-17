@@ -6,8 +6,8 @@
    Tokens live here and nowhere else. A component reads a token;
    it never writes a colour, a duration or an easing curve.
 
-   Day pass is the default; night pass is a second design rather
-   than an inversion. Reduced motion zeroes every duration at the
+   Night pass is the default; the day pass at the foot of this file
+   is a second design rather than an inversion. Reduced motion zeroes every duration at the
    token level, so a component cannot opt out by accident.
 
    COLOUR VALUES ARE LOAD-BEARING. Every ink and accent value
@@ -36,11 +36,11 @@
 }
 
 :root {
-  /* substrate — one palette.
-     There is no light pass. A second full design is a second full set
-     of contrast decisions to keep true, and the lattice behind the page
-     only really works against a ground darker than anything drawn on
-     it. One ground, verified once. */
+  /* substrate — the night pass, and the default.
+     The day pass overrides these at the foot of the file. It is a
+     second full set of contrast decisions and was made as one: every
+     value there was computed against its own grounds, not derived
+     from these. */
   --bg-0: #0b0e0f;
   --bg-1: #12181a;
   --bg-2: #171f21;
@@ -1081,4 +1081,1077 @@ html[data-motion="on"] .act-slot-note[data-state="current"] {
   html[data-motion="on"] .scene-bar {
     display: none !important;
   }
+}
+
+/* ============================================================
+   THE PLATE — the drawn half of a case study
+
+   One drawing per system, written in two marks (see lib/plate.ts)
+   and coloured entirely from the tokens above, so the same SVG
+   sits on either ground without a second copy.
+
+   The plate is a pane, not a card: a hairline, the survey
+   fiducials, and a ground thin enough that the lattice is still
+   faintly there behind it. Nothing is blurred — a blur is the
+   one thing here that would cost a full-screen pass per frame
+   while the scene behind it is moving.
+   ============================================================ */
+
+.pl {
+  --pl-fill: color-mix(in srgb, var(--bg-1) 88%, transparent);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  text-shadow: none;
+}
+
+.pl-head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.pl-kicker {
+  color: var(--mark);
+  white-space: nowrap;
+}
+
+.pl-title {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 104;
+  font-weight: 700;
+  font-size: 0.94rem;
+  line-height: 1.2;
+  color: var(--ink-hi);
+}
+
+.pl-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* ---- the three text roles, in the drawing's own units ---- */
+
+.pl-legend {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 125;
+  font-weight: 600;
+  font-size: 9.2px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  fill: var(--ink-lo);
+}
+
+.pl-mono {
+  font-family: var(--font-mono);
+  font-size: 10.6px;
+  fill: var(--ink-md);
+}
+
+.pl-label {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 100;
+  font-weight: 700;
+  font-size: 12.6px;
+  fill: var(--ink-hi);
+}
+
+text.pl-t-mark {
+  fill: var(--mark);
+}
+text.pl-t-measured {
+  fill: var(--measured);
+}
+text.pl-t-attributed {
+  fill: var(--attributed);
+}
+text.pl-t-lo {
+  fill: var(--ink-lo);
+}
+
+/* ---- parts ---- */
+
+.pl-box {
+  fill: var(--pl-fill);
+  stroke: var(--line-strong);
+  stroke-width: 1;
+  transition: stroke var(--d-ui) var(--e-settle);
+}
+
+.pl-nofill {
+  fill: none;
+}
+
+.pl-wire {
+  fill: none;
+  stroke: var(--ink-lo);
+  stroke-width: 1.2;
+  transition: stroke var(--d-ui) var(--e-settle);
+}
+
+.pl-dashed {
+  stroke-dasharray: 4 3;
+}
+
+path.pl-t-mark,
+rect.pl-t-mark {
+  stroke: var(--mark);
+}
+path.pl-t-measured,
+rect.pl-t-measured {
+  stroke: var(--measured);
+}
+path.pl-t-attributed,
+rect.pl-t-attributed {
+  stroke: var(--attributed);
+}
+path.pl-t-lo,
+rect.pl-t-lo {
+  stroke: var(--line-strong);
+}
+
+.pl-gate {
+  fill: var(--bg-0);
+  stroke: var(--mark);
+  stroke-width: 1.5;
+  transition: fill var(--d-ui) var(--e-settle);
+}
+
+.pl-detect {
+  fill: var(--measured-bg);
+  stroke: var(--measured);
+  stroke-width: 0.8;
+  stroke-dasharray: 2 2;
+}
+
+.pl-cell {
+  fill: var(--ink-md);
+}
+
+.pl-cell-on {
+  fill: var(--measured);
+  fill-opacity: 0.5;
+}
+
+.pl-trace {
+  fill: none;
+  stroke: var(--mark);
+  stroke-width: 1.8;
+  stroke-linecap: square;
+}
+
+.pl-gauge {
+  fill: var(--line-strong);
+}
+
+.pl-pin {
+  fill: var(--bg-0);
+  stroke: var(--ink-hi);
+  stroke-width: 1.4;
+}
+
+.pl-pin-lost {
+  stroke: var(--ink-lo);
+  stroke-dasharray: 2 2;
+}
+
+.pl-pin-new {
+  fill: var(--measured);
+  stroke: var(--measured);
+}
+
+/* ---- the two marks ---- */
+
+.pl-svg [data-s],
+.pl-svg [data-span] {
+  transition: opacity var(--d-ui) var(--e-settle);
+}
+
+.pl-svg [data-s][data-on="future"] {
+  opacity: 0.24;
+}
+
+.pl-svg [data-s][data-on="past"] {
+  opacity: 0.6;
+}
+
+/* Before any script has run there is no `data-on` at all, and the
+   plate must already be the whole system: a span shows only if it is
+   marked as part of the resting picture. */
+.pl-svg [data-span]:not([data-on]):not([data-rest="on"]),
+.pl-svg [data-span][data-on="0"] {
+  opacity: 0;
+}
+
+/* Something that happens a beat after its stage begins — the rebuilt
+   alarms arrive after the discarded ones are seen to be gone. */
+.pl-svg [data-late][data-on="1"] {
+  transition-delay: 520ms;
+}
+
+.pl-part[data-on="current"] > .pl-box,
+.pl-part[data-on="current"] > .pl-wire {
+  stroke: var(--mark);
+}
+
+.pl-gate[data-on="current"] {
+  fill: var(--mark);
+}
+
+/* ---- the stepper ---- */
+
+.pl-steps {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.pl-ticks {
+  display: flex;
+  flex: 1;
+  gap: 3px;
+}
+
+.pl-tick {
+  flex: 1;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.pl-tick-mark {
+  display: block;
+  width: 100%;
+  height: 3px;
+  background: var(--line-strong);
+  transition:
+    background-color var(--d-ui) var(--e-settle),
+    height var(--d-ui) var(--e-settle);
+}
+
+.pl-tick[data-gate] .pl-tick-mark {
+  background: var(--mark-line);
+}
+
+.pl-tick[data-on="past"] .pl-tick-mark {
+  background: var(--ink-md);
+}
+
+.pl-tick[data-on="current"] .pl-tick-mark,
+.pl-tick:hover .pl-tick-mark {
+  background: var(--mark);
+  height: 6px;
+}
+
+.pl-nav {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-1);
+  color: var(--ink-hi);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  cursor: pointer;
+  transition:
+    border-color var(--d-tick) var(--e-settle),
+    color var(--d-tick) var(--e-settle);
+}
+
+.pl-nav:hover {
+  border-color: var(--mark);
+  color: var(--mark);
+}
+
+/* ---- the caption ----
+   A grid with every caption in the same cell, so the block is as
+   tall as its longest one and nothing below it moves when the stage
+   changes. The ones not showing are `visibility: hidden` as well as
+   transparent: twelve stage notes read aloud in a row, after the
+   ladder has already read them, is not a caption. */
+
+.pl-caps {
+  display: grid;
+}
+
+.pl-cap {
+  grid-area: 1 / 1;
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.46;
+  color: var(--ink-md);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--d-ui) var(--e-settle),
+    visibility 0s linear var(--d-ui);
+}
+
+.pl-cap[data-on="1"] {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.pl-cap-label {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--mark);
+}
+
+.pl-cap-detail {
+  display: block;
+  margin-top: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: var(--ink-lo);
+}
+
+/* ---- where it sits ---- */
+
+.scene-dock {
+  display: none;
+}
+
+.scene-inline-plate {
+  max-width: 31rem;
+  margin-bottom: 2.4rem;
+}
+
+.scene-inline-plate .pl-tick {
+  height: 44px;
+  cursor: default;
+}
+
+.pl[data-mode="dock"] {
+  /* Bounded by the height of the frame as well as its width: the
+     drawing is taller than it is wide, and on a short laptop screen
+     it is the viewport's height that runs out first. */
+  width: min(100%, 33rem, calc((100svh - 20rem) / 1.2));
+  padding: 1rem 1.15rem 1.05rem;
+  background: color-mix(in srgb, var(--bg-0) 80%, transparent);
+  border: 1px solid var(--line);
+  box-shadow: var(--lift-3);
+}
+
+.pl[data-mode="dock"]::before,
+.pl[data-mode="dock"]::after {
+  content: "";
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  pointer-events: none;
+}
+
+.pl[data-mode="dock"]::before {
+  top: -1px;
+  left: -1px;
+  border-top: 1.5px solid var(--mark);
+  border-left: 1.5px solid var(--mark);
+}
+
+.pl[data-mode="dock"]::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 1.5px solid var(--mark);
+  border-right: 1.5px solid var(--mark);
+}
+
+@media (min-width: 1024px) {
+  html[data-motion="on"] .scene-dock {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    align-items: center;
+    justify-content: flex-end;
+    padding-block: clamp(4.6rem, 10svh, 6.4rem) clamp(1.5rem, 4svh, 2.6rem);
+    padding-left: clamp(1.5rem, 3vw, 3.5rem);
+  }
+
+  html[data-motion="on"] .scene-inline-plate {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-motion="on"] .scene-dock {
+    display: none !important;
+  }
+  html[data-motion="on"] .scene-inline-plate {
+    display: block !important;
+  }
+}
+
+/* ============================================================
+   THE DAY PASS — the field notebook
+
+   Not the night pass inverted. The night ground is an
+   observatory and the lattice on it is light; this ground is
+   paper, and everything on it is a mark made in graphite or in
+   the one survey ink. So the values below were chosen again
+   from nothing rather than derived: a darker orange, because
+   the night accent is a light source and on paper it has to be
+   a pigment; a teal with the brightness taken out of it; lines
+   that are pencil rather than glow; shadows that are a sheet
+   lying on a desk rather than a pane floating in the dark.
+
+   Contrast was computed, not judged, against all four grounds:
+     --ink-hi   13.5:1 worst case      --mark        4.6:1
+     --ink-md    6.8:1                 --measured    4.9:1
+     --ink-lo    4.9:1                 --attributed  4.9:1
+   ============================================================ */
+
+html[data-theme="day"] {
+  --bg-0: #f1ede4;
+  --bg-1: #f8f5ee;
+  --bg-2: #e9e4d8;
+  --bg-3: #e5e0d4;
+  --bg-sunk: #e7e2d6;
+
+  --ink-hi: #14181a;
+  --ink-md: #434b4a;
+  --ink-lo: #555e5c;
+
+  --line: rgba(20, 24, 26, 0.17);
+  --line-strong: rgba(20, 24, 26, 0.36);
+  --line-hair: rgba(20, 24, 26, 0.09);
+  --graticule: rgba(20, 24, 26, 0.05);
+
+  --mark: #b0380a;
+  --mark-hi: #8f2d07;
+  --mark-dim: rgba(176, 56, 10, 0.1);
+  --mark-line: rgba(176, 56, 10, 0.45);
+  --mark-on: #fff8f1;
+
+  --el-0: #0a6860;
+  --el-1: #2c7a4f;
+  --el-2: #5f7d1f;
+  --el-3: #9a6a12;
+  --el-4: #b0520f;
+
+  --measured: #0a6860;
+  --measured-bg: rgba(10, 104, 96, 0.1);
+  --attributed: #845000;
+  --attributed-bg: rgba(132, 80, 0, 0.1);
+  --archived: #555e5c;
+  --archived-bg: rgba(85, 94, 92, 0.12);
+
+  /* Ink on paper. Drawn with ordinary blending rather than added, so
+     these are the colours of the marks themselves. */
+  --lattice-node: #4d5856;
+  --lattice-edge: #7d8783;
+
+  --lift-1: 0 1px 0 rgba(20, 24, 26, 0.08);
+  --lift-2: 0 1px 0 rgba(20, 24, 26, 0.06), 0 14px 28px -20px rgba(20, 24, 26, 0.4);
+  --lift-3: 0 26px 56px -36px rgba(20, 24, 26, 0.45);
+  --inset-edge: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+
+  color-scheme: light;
+}
+
+/* The change of pass is a change of ground, so the ground is what
+   moves; the type follows it. Scoped to the moment of the switch by an
+   attribute the toggle sets and removes, because a permanent
+   transition on colour would also animate every hover on the page. */
+html[data-theme-shift] body,
+html[data-theme-shift] .panel,
+html[data-theme-shift] .plate,
+html[data-theme-shift] .grid-hair > * {
+  transition:
+    background-color var(--d-measure) var(--e-swap),
+    color var(--d-measure) var(--e-swap),
+    border-color var(--d-measure) var(--e-swap);
+}
+
+/* ---- the pass selector ---- */
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--ink-md);
+  cursor: pointer;
+  transition:
+    color var(--d-tick) var(--e-settle),
+    border-color var(--d-tick) var(--e-settle);
+}
+
+.theme-toggle:hover {
+  color: var(--mark);
+  border-color: var(--mark);
+}
+
+.theme-toggle svg {
+  transition: transform var(--d-measure) var(--e-settle);
+}
+
+/* The same half-lit disc, turned. The terminator crosses to the other
+   side when the pass changes. */
+html[data-theme="day"] .theme-toggle svg {
+  transform: rotate(180deg);
+}
+
+/* ============================================================
+   THE EDITORIAL SECTIONS
+
+   Method, Reading the code, Instruments, Traverse, Contact.
+   Each one used to be the same hairline grid of equal cells,
+   which is a fine way to show a table and a poor way to show
+   five different kinds of thing. They now have a shape each:
+   a manifesto, a page of annotated source, a ledger, a profile
+   and a closing line.
+   ============================================================ */
+
+/* ---------------- method ---------------- */
+
+.method {
+  border-top: 1.5px solid var(--ink-hi);
+}
+
+.method-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem 2.5rem;
+  padding-block: clamp(1.6rem, 3.4vw, 2.6rem);
+  border-bottom: 1px solid var(--line);
+}
+
+.method-num {
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  font-weight: 300;
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  color: var(--mark);
+}
+
+.method-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 92;
+  font-weight: 800;
+  font-size: clamp(1.5rem, 3.3vw, 2.35rem);
+  line-height: 1.02;
+  letter-spacing: -0.026em;
+  color: var(--ink-hi);
+  text-wrap: balance;
+}
+
+.method-body {
+  margin: 0.9rem 0 0;
+  max-width: 62ch;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: var(--ink-md);
+}
+
+.method-proof {
+  position: relative;
+  padding-top: 0.2rem;
+}
+
+.method-proof-label {
+  display: block;
+  margin-bottom: 0.45rem;
+  color: var(--ink-lo);
+}
+
+.method-proof-link {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding-block: 0.5rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.76rem;
+  text-decoration: none;
+  color: var(--mark);
+  transition: padding-left var(--d-ui) var(--e-settle);
+}
+
+.method-proof-link:hover,
+.method-proof-link:focus-visible {
+  padding-left: 0.4rem;
+}
+
+@media (min-width: 900px) {
+  .method-row {
+    grid-template-columns: 5.5rem minmax(0, 1fr) minmax(15rem, 19rem);
+    align-items: start;
+  }
+
+  /* The rule from the claim to its evidence. */
+  .method-proof::before {
+    content: "";
+    position: absolute;
+    top: 0.62rem;
+    left: -2.5rem;
+    width: 1.9rem;
+    height: 1px;
+    background: var(--mark-line);
+  }
+}
+
+/* ---------------- reading the code ---------------- */
+
+.src-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.55rem 1rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-2);
+}
+
+.src-path {
+  font-size: 0.74rem;
+  color: var(--ink-md);
+}
+
+.src-scroll {
+  overflow-x: auto;
+}
+
+.src-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.src-row {
+  border-bottom: 1px solid var(--line-hair);
+}
+
+.src-row:last-child {
+  border-bottom: 0;
+}
+
+.src-n {
+  width: 3.1rem;
+  padding: 0.5rem 0.75rem;
+  vertical-align: top;
+  text-align: right;
+  font-size: 0.68rem;
+  font-weight: 400;
+  color: var(--ink-lo);
+  background: var(--bg-2);
+  user-select: none;
+}
+
+.src-code {
+  padding: 0.5rem 0.9rem;
+  vertical-align: top;
+  font-size: 0.79rem;
+  white-space: pre;
+  color: var(--ink-hi);
+}
+
+.src-kw {
+  color: var(--mark);
+}
+
+.src-type {
+  color: var(--measured);
+}
+
+.src-str {
+  color: var(--attributed);
+}
+
+.src-note {
+  min-width: 17rem;
+  padding: 0.5rem 0.9rem 0.5rem 0;
+  vertical-align: top;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--ink-md);
+}
+
+/* The annotation is tied to its line by a rule in the accent — the
+   same device as the method's proof column. */
+.src-note-inner {
+  display: block;
+  padding-left: 0.9rem;
+  border-left: 1.5px solid var(--mark);
+}
+
+/* A line that carries a note is the line worth reading. */
+.src-row[data-noted] .src-code {
+  background: var(--mark-dim);
+}
+
+@media (max-width: 767px) {
+  .src-table,
+  .src-table tbody {
+    display: block;
+  }
+
+  .src-row {
+    display: grid;
+    grid-template-columns: 2.6rem minmax(0, 1fr);
+  }
+
+  .src-n {
+    width: auto;
+    grid-row: 1 / span 2;
+  }
+
+  .src-code {
+    overflow-x: auto;
+    font-size: 0.74rem;
+  }
+
+  .src-note {
+    grid-column: 2;
+    min-width: 0;
+    padding: 0 0.9rem 0.7rem;
+  }
+
+  .src-note:empty {
+    display: none;
+  }
+}
+
+/* ---------------- instruments ---------------- */
+
+.instr-tally {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  margin: 0 0 2rem;
+  border-block: 1px solid var(--line);
+}
+
+.instr-tally-cell {
+  flex: 1 1 7rem;
+  padding: 0.75rem 1rem 0.8rem 0;
+}
+
+.instr-tally-cell dt {
+  color: var(--ink-lo);
+}
+
+.instr-tally-cell dd {
+  margin: 0.2rem 0 0;
+  font-size: 1.25rem;
+  color: var(--ink-hi);
+}
+
+.instr {
+  border-top: 1.5px solid var(--ink-hi);
+}
+
+.instr-band {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.6rem 2rem;
+  padding-block: 1.25rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.instr-band-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.instr-band-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 100;
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1.2;
+  color: var(--ink-hi);
+}
+
+.instr-band-count {
+  font-size: 0.72rem;
+  color: var(--mark);
+}
+
+.instr-items {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0 1.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.instr-item {
+  display: grid;
+  grid-template-columns: minmax(0, auto) minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.6rem;
+  min-height: 2.25rem;
+  padding-block: 0.42rem;
+  border-top: 1px solid var(--line-hair);
+  text-decoration: none;
+  transition: background-color var(--d-tick) var(--e-settle);
+}
+
+.instr-item:hover,
+.instr-item:focus-visible {
+  background: var(--mark-dim);
+}
+
+.instr-item-name {
+  font-size: 0.8rem;
+  color: var(--ink-hi);
+}
+
+.instr-item-note {
+  overflow: hidden;
+  font-size: 0.78rem;
+  color: var(--ink-lo);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.instr-item-sys {
+  font-size: 0.58rem;
+  color: var(--ink-lo);
+  white-space: nowrap;
+}
+
+.instr-item:hover .instr-item-sys,
+.instr-item:focus-visible .instr-item-sys {
+  color: var(--mark);
+}
+
+@media (min-width: 640px) {
+  .instr-items {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .instr-band {
+    grid-template-columns: 13rem minmax(0, 1fr);
+  }
+
+  .instr-band-head {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 0.3rem;
+  }
+}
+
+/* ---------------- traverse ---------------- */
+
+.trav-profile {
+  margin: 0 0 2.6rem;
+}
+
+.trav-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.trav-contour {
+  fill: none;
+  stroke: var(--line-hair);
+  stroke-width: 1;
+}
+
+.trav-area {
+  fill: var(--mark-dim);
+}
+
+.trav-line {
+  fill: none;
+  stroke: var(--mark);
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+
+.trav-drop {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+}
+
+.trav-mark {
+  stroke: var(--bg-0);
+  stroke-width: 2;
+}
+
+.trav-date {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 120;
+  font-weight: 600;
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  fill: var(--ink-lo);
+}
+
+.trav-caption {
+  margin-top: 0.5rem;
+  color: var(--ink-lo);
+}
+
+.trav-station {
+  padding-bottom: 2rem;
+}
+
+.trav-when {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.75rem;
+}
+
+.trav-what {
+  display: block;
+  margin-top: 0.25rem;
+}
+
+/* The dates under the profile are unreadable below a tablet, and the
+   list directly beneath carries every one of them. */
+@media (max-width: 767px) {
+  .trav-date {
+    display: none;
+  }
+}
+
+@media (min-width: 900px) {
+  .trav-station {
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr);
+    gap: 0 2rem;
+  }
+
+  .trav-when {
+    flex-direction: column;
+    gap: 0.45rem;
+    padding-top: 0.25rem;
+  }
+
+  .trav-what {
+    margin-top: 0;
+  }
+}
+
+/* ---------------- contact ---------------- */
+
+.contact-call {
+  margin: 0;
+  max-width: 18ch;
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 88;
+  font-weight: 900;
+  font-size: clamp(2.1rem, 6.4vw, 4.6rem);
+  line-height: 0.94;
+  letter-spacing: -0.036em;
+  color: var(--ink-hi);
+  text-wrap: balance;
+}
+
+.contact-mail {
+  display: block;
+  margin-top: clamp(2rem, 5vw, 3.4rem);
+  padding-block: 1.1rem 1.25rem;
+  border-block: 1.5px solid var(--ink-hi);
+  text-decoration: none;
+  transition: padding-left var(--d-ui) var(--e-settle);
+}
+
+.contact-mail:hover,
+.contact-mail:focus-visible {
+  padding-left: 0.6rem;
+}
+
+.contact-mail-label {
+  display: block;
+  margin-bottom: 0.4rem;
+  color: var(--ink-lo);
+}
+
+.contact-mail-address {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: clamp(1.05rem, 3.9vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+  color: var(--mark);
+}
+
+.contact-channels {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.contact-channel {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 1rem;
+  min-height: 3rem;
+  padding-block: 0.9rem;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+  transition: padding-left var(--d-ui) var(--e-settle);
+}
+
+.contact-channel:hover,
+.contact-channel:focus-visible {
+  padding-left: 0.6rem;
+}
+
+.contact-channel-label {
+  color: var(--ink-lo);
+}
+
+.contact-channel-value {
+  font-size: 0.95rem;
+  color: var(--ink-hi);
+}
+
+.contact-channel-arrow {
+  color: var(--mark);
+}
+
+@media (min-width: 768px) {
+  .contact-channels {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 2rem;
+  }
+
+  .contact-channel {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+}
+
+/* The inline plate gets a ground of its own. In the dock the pane has
+   one already; in flow there was nothing between the drawing and the
+   lattice, and on the day pass the ink ran straight through the
+   diagram's own lines. */
+.scene-inline-plate .pl {
+  padding: 1rem 1rem 1.1rem;
+  background: color-mix(in srgb, var(--bg-0) 88%, transparent);
+  border: 1px solid var(--line);
 }

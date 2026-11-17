@@ -12,20 +12,84 @@ import { traverse } from "@/data/traverse";
 /**
  * A traverse is a surveyed sequence of stations, each measured from the
  * last. The slope is the argument: a static HTML page to a Rust
- * analysis engine in twenty-two months is the most persuasive fact on
- * this site, and it is the one that needs no adjectives.
+ * analysis engine and a privacy pipeline that runs is the most
+ * persuasive fact on this site, and it is the one that needs no
+ * adjectives.
  *
- * The spine draws as you descend it — the one genuinely progress-linked
- * animation in the DOM, as opposed to the triggered reveals everywhere
- * else. It is linked rather than triggered because the line is
- * measuring the reader's own position, so it has to track them exactly:
- * stop scrolling and it stops, scroll back and it retreats.
+ * THE PROFILE IS THE SECTION'S ONE DRAWING, AND IT IS THE DATA.
+ *
+ * Every station already carries a depth — the step up in complexity it
+ * represented. Plotted in order, those depths are an elevation
+ * profile: flat for a long time, then a climb. Nobody drew that line.
+ * It is `traverse.map(s => s.depth)`, so adding a station extends it
+ * and it cannot flatter a record it was not given.
+ *
+ * It is spaced by ORDER, not by date, and the plate says so. Spaced by
+ * date the first two stations would sit alone at the left with a year
+ * and a half of nothing after them, and the drawing would be about the
+ * gap rather than about the climb.
+ *
+ * The spine beside the list draws as you descend it — progress-linked
+ * rather than triggered, because the line is measuring the reader's
+ * own position: stop scrolling and it stops, scroll back and it
+ * retreats.
  *
  * Structure note: the spine lives OUTSIDE the <ol>, and every child of
  * the <ol> is an <li>. A decorative span inside a list breaks its
  * semantics, and assistive tech then reports the wrong item count or
  * drops the list role entirely.
  */
+
+const PW = 1000;
+const PH = 210;
+const PAD_X = 36;
+const BASE = 168;
+const STEP = 30;
+
+function Profile() {
+  const n = traverse.length;
+  const x = (i: number) => PAD_X + (i * (PW - PAD_X * 2)) / Math.max(1, n - 1);
+  const y = (d: number) => BASE - d * STEP;
+
+  const line = traverse.map((s, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(s.depth)}`).join(" ");
+  const area = `${line} L${x(n - 1).toFixed(1)} ${BASE + 12} L${x(0).toFixed(1)} ${BASE + 12} Z`;
+
+  return (
+    <figure className="trav-profile">
+      <svg viewBox={`0 0 ${PW} ${PH}`} aria-hidden="true" focusable="false" className="trav-svg">
+        {/* the elevation bands, as contour rules */}
+        {[0, 1, 2, 3, 4].map((d) => (
+          <g key={d}>
+            <path d={`M${PAD_X} ${y(d)} H${PW - PAD_X}`} className="trav-contour" />
+            <rect x={0} y={y(d) - 2} width={14} height={4} style={{ fill: `var(--el-${d})` }} />
+          </g>
+        ))}
+        <path d={area} className="trav-area" />
+        <path d={line} className="trav-line" />
+        {traverse.map((s, i) => (
+          <g key={`${s.date}-${s.title}`}>
+            <path d={`M${x(i).toFixed(1)} ${y(s.depth)} V${BASE + 12}`} className="trav-drop" />
+            <rect
+              x={x(i) - 4}
+              y={y(s.depth) - 4}
+              width={8}
+              height={8}
+              className="trav-mark"
+              style={{ fill: `var(--el-${s.depth})` }}
+            />
+            <text x={x(i)} y={BASE + 30} textAnchor="middle" className="trav-date">
+              {s.date}
+            </text>
+          </g>
+        ))}
+      </svg>
+      <figcaption className="t-legend trav-caption">
+        Elevation is the step up in complexity at each station · spaced by order, not by date
+      </figcaption>
+    </figure>
+  );
+}
+
 export function Traverse() {
   const ref = useRef<HTMLDivElement>(null);
   const { animate: allowed } = useMotionPrefs();
@@ -71,6 +135,8 @@ export function Traverse() {
       title="Traverse"
       lede="Dated from commit history. The elevation bands encode the step up in complexity at each station, not how much time passed between them."
     >
+      <Profile />
+
       <div ref={ref} className="relative">
         <span
           aria-hidden="true"
@@ -84,12 +150,12 @@ export function Traverse() {
           style={{ background: "var(--mark)" }}
         />
 
-        <Stagger as="ol" className="relative m-0 list-none p-0">
+        <Stagger as="ol" className="trav-list relative m-0 list-none p-0">
           {traverse.map((station) => (
             <li
               key={`${station.date}-${station.title}`}
               data-cell=""
-              className="relative pb-8 pl-7"
+              className="trav-station relative pl-7"
             >
               <span
                 aria-hidden="true"
@@ -99,7 +165,7 @@ export function Traverse() {
                   boxShadow: "0 0 0 3px var(--bg-0)",
                 }}
               />
-              <span className="flex flex-wrap items-baseline gap-x-3">
+              <span className="trav-when">
                 <span className="t-legend" style={{ color: "var(--ink-lo)" }}>
                   {station.date}
                 </span>
@@ -109,15 +175,20 @@ export function Traverse() {
                   className="max-w-[52px]"
                 />
               </span>
-              <span
-                className="mt-1 block font-[family-name:var(--font-display)] text-[1.08rem] font-bold"
-                style={{ fontVariationSettings: '"wdth" 100', color: "var(--ink-hi)" }}
-              >
-                {station.title}
+              <span className="trav-what">
+                <span
+                  className="block font-[family-name:var(--font-display)] text-[1.12rem] font-bold"
+                  style={{ fontVariationSettings: '"wdth" 100', color: "var(--ink-hi)" }}
+                >
+                  {station.title}
+                </span>
+                <span
+                  className="measure mt-1 block text-[0.93rem]"
+                  style={{ color: "var(--ink-md)" }}
+                >
+                  {station.detail}
+                </span>
               </span>
-              <p className="measure m-0 mt-1 text-[0.93rem]" style={{ color: "var(--ink-md)" }}>
-                {station.detail}
-              </p>
             </li>
           ))}
         </Stagger>

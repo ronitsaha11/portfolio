@@ -89,9 +89,21 @@ export interface LatticeSceneProps {
   state: LatticeState;
   profile: QualityProfile;
   palette: LatticePalette;
+  /**
+   * Draw as ink rather than as light.
+   *
+   * On the night ground the scene is additive: overlapping nodes
+   * brighten, which is what light does. Added to paper, light is
+   * invisible — bone plus anything is white. So on the day pass
+   * the same geometry is drawn with ordinary blending in the
+   * colours of the marks themselves, and a dense region reads as
+   * dense because the graphite overlaps, which is what ink does.
+   */
+  ink?: boolean;
 }
 
-export function LatticeScene({ state, profile, palette }: LatticeSceneProps) {
+export function LatticeScene({ state, profile, palette, ink = false }: LatticeSceneProps) {
+  const blend = ink ? THREE.NormalBlending : THREE.AdditiveBlending;
   const meshRef = useRef<THREE.InstancedMesh>(null);
   const groupRef = useRef<THREE.Group>(null);
   const planeRef = useRef<THREE.Mesh>(null);
@@ -297,9 +309,9 @@ export function LatticeScene({ state, profile, palette }: LatticeSceneProps) {
         // Additive against a near-black ground is what makes a dense
         // region read as dense: overlapping nodes brighten, which is
         // the behaviour of light and not of stacked stickers.
-        blending: THREE.AdditiveBlending,
+        blending: blend,
       }),
-    [nodeUniforms],
+    [nodeUniforms, blend],
   );
 
   const edgeMaterial = useMemo(
@@ -310,9 +322,9 @@ export function LatticeScene({ state, profile, palette }: LatticeSceneProps) {
         uniforms: edgeUniforms,
         transparent: true,
         depthWrite: false,
-        blending: THREE.AdditiveBlending,
+        blending: blend,
       }),
-    [edgeUniforms],
+    [edgeUniforms, blend],
   );
 
   const signalMaterial = useMemo(
@@ -323,9 +335,9 @@ export function LatticeScene({ state, profile, palette }: LatticeSceneProps) {
         uniforms: signalUniforms,
         transparent: true,
         depthWrite: false,
-        blending: THREE.AdditiveBlending,
+        blending: blend,
       }),
-    [signalUniforms],
+    [signalUniforms, blend],
   );
 
   const atmosphereMaterial = useMemo(
@@ -350,9 +362,9 @@ export function LatticeScene({ state, profile, palette }: LatticeSceneProps) {
         transparent: true,
         depthWrite: false,
         side: THREE.DoubleSide,
-        blending: THREE.AdditiveBlending,
+        blending: blend,
       }),
-    [boundaryUniforms],
+    [boundaryUniforms, blend],
   );
 
   /** The full-screen triangle the backdrop is drawn on. */
@@ -661,12 +673,17 @@ export function LatticeScene({ state, profile, palette }: LatticeSceneProps) {
     // monitor does, not the whole thing.
     const fit = Math.min(1.62, Math.max(1, 1.5 / Math.max(0.3, aspect)));
 
+    // The frame offset fades out as the viewport narrows: full on a
+    // landscape screen, gone by the time it is square.
+    const wide = Math.min(1, Math.max(0, (aspect - 0.95) / 0.45));
+    const shift = state.shiftX * wide;
+
     camera.position.set(
-      state.camX + state.pointerX * 1.1 * par,
+      state.camX + shift + state.pointerX * 1.1 * par,
       state.camY + state.pointerY * 0.7 * par,
       (state.camZ - state.dolly * prog) * fit,
     );
-    lookTarget.set(state.lookX + state.pointerX * 0.25 * par, state.lookY, 0);
+    lookTarget.set(state.lookX + shift + state.pointerX * 0.25 * par, state.lookY, 0);
     camera.lookAt(lookTarget);
 
     shared.uFogNear.value = camera.position.z + 2;

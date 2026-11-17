@@ -47,7 +47,7 @@ export const principles: Principle[] = [
     provenBy: [
       { label: "agentos/state.md — the amber register", href: `${PB}/blob/main/agentos/state.md` },
       { label: "Confidence policy — priors, not probabilities", href: `${CG}/blob/main/docs/benchmarks/m08-confidence-policy.md` },
-      { label: "116 commits, phase-tagged", href: `${TM}/commits/main` },
+      { label: "122 commits, phase-tagged", href: `${TM}/commits/main` },
     ],
   },
 ];

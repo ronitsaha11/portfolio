@@ -1,6 +1,8 @@
 import type { Reading } from "./types";
 
 const M = "2026-09-20";
+/** Re-counted from the repository on this date. */
+const M2 = "2026-11-13";
 const GH = "https://github.com/ronitsaha11";
 
 /**
@@ -14,14 +16,14 @@ const GH = "https://github.com/ronitsaha11";
 export const positionReadings: Reading[] = [
   {
     id: "pos-depth",
-    value: "464",
+    value: "472",
     label: "Files · one system · one author",
     detail:
       "TerraMind AI, built end to end alone: layered backend, job platform, model registry and a globe rendering engine. It was 562 files in August; a cleanup pass removed the rest.",
     confidence: "measured",
     samples: [
-      { label: "ronitsaha11/TerramindAI", href: `${GH}/TerramindAI`, kind: "api", measuredAt: M },
-      { label: "Contributors → one entry", href: `${GH}/TerramindAI/graphs/contributors`, kind: "api", measuredAt: M },
+      { label: "ronitsaha11/TerramindAI", href: `${GH}/TerramindAI`, kind: "api", measuredAt: M2 },
+      { label: "Contributors → one entry", href: `${GH}/TerramindAI/graphs/contributors`, kind: "api", measuredAt: M2 },
     ],
   },
   {
@@ -40,26 +42,26 @@ export const positionReadings: Reading[] = [
   },
   {
     id: "pos-review",
-    value: "66 / 125",
+    value: "106 / 178",
     label: "Merged pull requests · reviewed work",
     detail:
-      "Across PratiBimb and Cartograph, the two systems built with other people. Sixty-six of the merged pull requests on those repositories are mine — the rest are not, which is the point of showing the denominator.",
+      "Across PratiBimb and Cartograph, the two systems built with other people. One hundred and six of the merged pull requests on those repositories are mine — the rest are not, which is the point of showing the denominator.",
     confidence: "attributed",
     samples: [
-      { label: "PratiBimb · merged PRs, mine", href: `${GH}/pratibimb/pulls?q=is%3Apr+is%3Amerged+author%3Aronitsaha11`, kind: "api", measuredAt: M },
-      { label: "Cartograph · merged PRs, mine", href: "https://github.com/Rexy-5097/cartograph/pulls?q=is%3Apr+is%3Amerged+author%3Aronitsaha11", kind: "api", measuredAt: M },
+      { label: "PratiBimb · merged PRs, mine", href: `${GH}/pratibimb/pulls?q=is%3Apr+is%3Amerged+author%3Aronitsaha11`, kind: "api", measuredAt: M2 },
+      { label: "Cartograph · merged PRs, mine", href: "https://github.com/Rexy-5097/cartograph/pulls?q=is%3Apr+is%3Amerged+author%3Aronitsaha11", kind: "api", measuredAt: M2 },
     ],
   },
   {
     id: "pos-span",
-    value: "22",
+    value: "24",
     label: "Months · static page to systems work",
     detail:
-      "First commit November 2024 was a static HTML page. September 2026 is a Rust architecture engine and an on-device privacy pipeline.",
+      "First commit November 2024 was a static HTML page. November 2026 is a Rust architecture engine and an on-device privacy pipeline that runs end to end.",
     confidence: "measured",
     samples: [
-      { label: "CARCRAFTERS · Nov 2024", href: `${GH}/CARCRAFTERS/commits/main`, kind: "commit", measuredAt: M },
-      { label: "PratiBimb · Sep 2026", href: `${GH}/pratibimb/commits/main`, kind: "commit", measuredAt: M },
+      { label: "CARCRAFTERS · Nov 2024", href: `${GH}/CARCRAFTERS/commits/main`, kind: "commit", measuredAt: M2 },
+      { label: "PratiBimb · Nov 2026", href: `${GH}/pratibimb/commits/main`, kind: "commit", measuredAt: M2 },
     ],
   },
 ];

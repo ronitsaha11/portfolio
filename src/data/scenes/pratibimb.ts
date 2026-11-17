@@ -3,18 +3,25 @@ import type { Scene } from "../types";
 /**
  * PratiBimb.
  *
- * Every claim below is traceable to the repository. Where the
- * repository's own prose is out of date — the README and `agentos/state.md`
- * both still say "no product code has been written", which stopped being
- * true around 2026-09-11 — the tree and the W2 bootstrap record are
- * treated as authoritative and the discrepancy is stated rather than
- * quietly resolved in the project's favour.
+ * Every claim below is traceable to the repository, and was re-read
+ * against it on the date in `M`.
+ *
+ * THIS FILE WENT STALE ONCE, AND THE WAY IT WENT STALE IS THE LESSON.
+ * It described a Phase 1, week-two repository with no model run and a
+ * feasibility matrix of twenty unknowns. Seven weeks later the
+ * repository had merged milestones through M21 and ran end to end on
+ * one machine, and this page was still reporting the old state — every
+ * link on it resolved, so the link gate was green the whole time. A
+ * link that resolves proves the artifact exists; it does not prove the
+ * sentence beside it is still true. The figures here are therefore
+ * the repository's own current wording, including the parts that are
+ * unflattering: one machine, synthetic pages, an unadopted detector.
  */
 
 const REPO = "https://github.com/ronitsaha11/pratibimb";
 const BLOB = `${REPO}/blob/main`;
 const TREE = `${REPO}/tree/main`;
-const M = "2026-09-20";
+const M = "2026-11-13";
 
 export const pratibimb: Scene = {
   slug: "pratibimb",
@@ -28,7 +35,7 @@ export const pratibimb: Scene = {
     "A browser agent that can see your screen and act on it without your screen ever reaching the server. Sensitive spans leave as typed placeholders; the client substitutes the real value at the instant of execution.",
 
   status:
-    "Phase 1, week 2. Five TypeScript packages and an MV3 extension host exist and are tested; no model has been adopted and every cell of the feasibility matrix is still UNKNOWN.",
+    "A working, measured prototype on one machine — not a release. Milestones through M21 are merged: the extension reads a page's structure locally, hands a sanitised and verified view to a small reasoner on loopback, and executes through the gate. It runs against synthetic pages only, and the visual detector is not adopted.",
 
   problem:
     "The obvious build — screenshot, blur the faces, send it to a vision model — fails the moment you try to use it. Black out the user's phone number and the server can no longer instruct the agent to type the phone number. Privacy has eaten the product. Redaction that is merely destructive turns a working agent into a blind one, and that is the gap the problem statement actually leaves open.",
@@ -37,7 +44,7 @@ export const pratibimb: Scene = {
     "Nothing crosses the wire until the verifier passes, and nothing executes until both the allowlist and the freshness check pass. A literal that matches a value held in the vault is treated as a leak and halts the session.",
 
   approach:
-    "A twelve-stage pipeline with two gates in it. Six local stages surround a single server call: observe, perceive, sanitize, verify — then the server reasons and plans — then validate, refresh, re-hydrate, act, verify the result. Stage 4 is the egress gate and stages 7 and 8 together are the execution gate; no stage may be removed, reordered or made conditional. Every sensitive span becomes a typed placeholder carrying the shape of the data without its content, so the server sees that there is a twelve-digit numeric field labelled Aadhaar at a known coordinate and can plan around it. The real value lives in a memory-only vault the client alone can read. Every model role sits behind a frozen typed interface, so a model is a replaceable component and the architecture is not wired around any particular one.",
+    "A twelve-stage pipeline with two gates in it. Six local stages surround a single server call: observe, perceive, sanitize, verify — then the server reasons and plans — then validate, refresh, re-hydrate, act, verify the result. Stage 4 is the egress gate and stages 7 and 8 together are the execution gate; no stage may be removed, reordered or made conditional. Every sensitive span becomes a typed placeholder carrying the shape of the data without its content, so the server sees that there is a twelve-digit numeric field labelled Aadhaar at a known coordinate and can plan around it. The real value lives in a memory-only vault the client alone can read. Every model role sits behind a frozen typed interface, so a model is a replaceable component and the architecture is not wired around any particular one. In the phase that ships today the reasoner is a small local model on loopback and sees structure only; reasoning over frames is registered as a later phase and is not authorised.",
 
   hardPart: {
     title: "The test vehicle was measurably blind to the send path",
@@ -46,10 +53,10 @@ export const pratibimb: Scene = {
   },
 
   limitation:
-    "Nothing is proven about any model. All twenty cells of the feasibility matrix are UNKNOWN, no model has been downloaded or run, and every latency figure in the dossier is a budget rather than a measurement. The Firefox spike that gates cross-browser parity is still blocked. The README and `agentos/state.md` both describe a Phase 0 repository with no product code, which the tree contradicts — the docs are behind the code, and that is a real defect on a project whose entire argument is that claims must be checked.",
+    "It runs on one Windows machine, against synthetic pages on loopback, and nowhere else. The visual UI detector is not adopted, so the shipped path reads DOM structure — protection of personal data that exists only as pixels is not demonstrated, and the brief's visual deliverables are deferred. Every step calls the model; there is no cache. The benchmark is six tasks on a single machine, with no reliability rate and no cross-machine claim, and the repository records its own health as amber with several owner decisions still open.",
 
   ownership:
-    "Two-person team. 168 of 274 commits and 25 merged pull requests are mine; Lakshya172 wrote the rest. I own the repository, the engineering governance layer and the review process, and I merge.",
+    "Two-person team. 384 of 535 commits and 39 of 83 merged pull requests are mine; Lakshya172 wrote the rest. I own the repository, the engineering governance layer and the review process, and I merge.",
 
   contribution: [
     "The AgentOS engineering layer: seven specialist reviewer contracts, four workflows, quality gates QG-01 to QG-06, and the model registry and feasibility matrix",
@@ -66,9 +73,7 @@ export const pratibimb: Scene = {
     "WebGPU / WASM SIMD",
     "Vitest",
     "Playwright + CDP",
-    "Python",
-    "FastAPI",
-    "vLLM · Qwen3-VL",
+    "llama.cpp · Qwen2.5-0.5B (local)",
   ],
 
   layers: [
@@ -157,10 +162,10 @@ export const pratibimb: Scene = {
   readings: [
     {
       id: "pb-commits",
-      value: "168 / 274",
+      value: "384 / 535",
       label: "Commits · attributed",
       detail:
-        "A two-person team. The interval stays wide because the ownership genuinely is partial — Lakshya172 wrote the other 106.",
+        "A two-person team. The interval stays wide because the ownership genuinely is partial — Lakshya172 wrote the other 151.",
       confidence: "attributed",
       samples: [
         { label: "Contributors — two entries", href: `${REPO}/graphs/contributors`, kind: "api", measuredAt: M },
@@ -168,20 +173,20 @@ export const pratibimb: Scene = {
       ],
     },
     {
-      id: "pb-tests",
-      value: "806",
-      label: "Tests passing · two machines",
+      id: "pb-bench",
+      value: "6 / 6",
+      label: "Benchmark tasks completed · one machine",
       detail:
-        "41 files, 806 passed, 0 failed, 15 skipped at commit 59ead68 — reproduced in count on a second workstation with a different Node version, which is the only reason the number is worth stating.",
+        "The M20 product benchmark, 2026-10-23: six bounded tasks, fifteen steps, every one completed as declared, on synthetic pages. Warm step p50 448.7 ms and p95 1438.8 ms over fourteen steps, most of it the reasoner round trip. One machine, one browser — no reliability rate and no cross-machine claim.",
       confidence: "measured",
       samples: [
         {
-          label: "W2 bootstrap — independent verification",
-          href: `${BLOB}/docs/handoff/w2-bootstrap/2026-09-13-bootstrap.md`,
+          label: "artifacts/benchmarks/M20-w1-product",
+          href: `${BLOB}/artifacts/benchmarks/M20-w1-product/README.md`,
           kind: "doc",
           measuredAt: M,
         },
-        { label: "W1 → W2 handoff evidence index", href: `${BLOB}/docs/handoff/w1-to-w2/evidence-index.md`, kind: "doc", measuredAt: M },
+        { label: "agentos/state.md — measured figures", href: `${BLOB}/agentos/state.md`, kind: "doc", measuredAt: M },
       ],
     },
     {
@@ -198,7 +203,7 @@ export const pratibimb: Scene = {
     },
     {
       id: "pb-experiments",
-      value: "44",
+      value: "99",
       label: "Recorded experiments",
       detail:
         "Every spike pre-registers its protocol and accept/reject criteria before any data exists, and records the verdict even when the verdict is that there is no result.",
@@ -206,11 +211,11 @@ export const pratibimb: Scene = {
       samples: [{ label: "artifacts/experiments", href: `${TREE}/artifacts/experiments`, kind: "code", measuredAt: M }],
     },
     {
-      id: "pb-unknown",
-      value: "0 / 20",
-      label: "Feasibility cells proven",
+      id: "pb-matrix",
+      value: "1 / 5",
+      label: "Dossier model rows measured",
       detail:
-        "No model has been downloaded or run. All twenty cells are UNKNOWN, and the repository says so on its own front page rather than in a footnote.",
+        "The matrix's own summary: one row of five has been run — the UI element detector — and every other dossier row is still UNKNOWN. Two text-region candidates were measured alongside it. A model that has not been run is recorded as not run.",
       confidence: "measured",
       samples: [
         { label: "agentos/registry/feasibility-matrix.md", href: `${BLOB}/agentos/registry/feasibility-matrix.md`, kind: "doc", measuredAt: M },

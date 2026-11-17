@@ -27,6 +27,8 @@ import { Legend } from "@/components/primitives/Legend";
 import { Stagger } from "@/components/primitives/Stagger";
 import { DecisionRecordItem } from "./DecisionRecordItem";
 import { ActBody, systemRungs } from "./SceneActs";
+import { PLATES, ScenePlate } from "@/components/plates/ScenePlate";
+import { paintPlate } from "@/lib/plate";
 import { scenes } from "@/data/scenes";
 import type { Scene } from "@/data/types";
 
@@ -181,6 +183,11 @@ export function SceneStage({ scene }: { scene: Scene }) {
   const countRef = useRef<HTMLSpanElement>(null);
   const hudLabelRef = useRef<HTMLSpanElement>(null);
   const hudPctRef = useRef<HTMLSpanElement>(null);
+  /** The docked plate. Null on a viewport that shows the inline one. */
+  const plateRef = useRef<HTMLDivElement | null>(null);
+  const setPlate = useCallback((el: HTMLDivElement | null) => {
+    plateRef.current = el;
+  }, []);
 
   /** Whether this scene currently owns the lattice. */
   const activeRef = useRef(false);
@@ -393,6 +400,23 @@ export function SceneStage({ scene }: { scene: Scene }) {
             ? (rung?.querySelector<HTMLElement>(".act-rung-label")?.textContent ?? "")
             : "";
         }
+        // THE PLATE READS THE SAME CURSOR. While the walk is on a
+        // stage the drawing lights that stage; at the hard part it
+        // lights the stage the hard part lives at; everywhere else it
+        // shows the whole system. One integer, written at a step
+        // boundary — the drawing has no clock of its own to drift.
+        const plate = plateRef.current;
+        if (plate) {
+          let at = -1;
+          if (cursor.act.id === "system") {
+            at = cursor.step < scene.signature.stages.length ? cursor.step : -1;
+          } else if (cursor.act.id === "challenge") {
+            at = PLATES[scene.slug]?.hard ?? -1;
+          }
+          plate.dataset.driven = String(at);
+          paintPlate(plate, at);
+        }
+
         const group = items[cursor.index];
         if (group) {
           for (let j = 0; j < group.length; j++) {
@@ -600,6 +624,13 @@ export function SceneStage({ scene }: { scene: Scene }) {
               ))}
             </div>
           </div>
+
+          {/* The drawn half. Shown only where the frame is wide enough
+              to hold a column and a plate side by side; see ScenePlate
+              for why there are two mounts and one is always hidden. */}
+          <div className="scene-dock">
+            <ScenePlate scene={scene} mode="dock" rootRef={setPlate} />
+          </div>
         </div>
       </section>
 
@@ -613,6 +644,9 @@ export function SceneStage({ scene }: { scene: Scene }) {
       <div className="scene-record">
         <div data-column="" className="mx-auto max-w-[var(--content-max)]">
           <div className="scene-record-inner">
+            <div className="scene-inline-plate">
+              <ScenePlate scene={scene} mode="inline" />
+            </div>
             {scene.decisions.length > 0 ? (
               <>
                 <Legend className="mb-4 block">

@@ -2,9 +2,27 @@
 
 import { Chapter } from "@/components/layout/Chapter";
 import { Stagger } from "@/components/primitives/Stagger";
-import { Legend } from "@/components/primitives/Legend";
 import { principles } from "@/data/principles";
 
+/**
+ * The method, set as a manifesto rather than as four cards.
+ *
+ * A grid of equal boxes says "here are four features". These are not
+ * features, they are positions, and a position is a sentence — so each
+ * one is set as a line you could quote, at a size that makes it the
+ * thing on the screen, with its numeral hung in the margin the way a
+ * clause number is.
+ *
+ * THE RIGHT-HAND COLUMN IS THE POINT OF THE SECTION.
+ *
+ * Anybody can write "I record the results that go against me". What
+ * makes it a claim rather than a mood is the file it points at, so the
+ * proof is not a footer under the paragraph: it is a column of its
+ * own, joined to its principle by a rule, and it is the only thing on
+ * the row set in the accent. Principle on the left, evidence on the
+ * right, and a line between them — which is the shape of the whole
+ * site in one row.
+ */
 export function Method() {
   return (
     <Chapter
@@ -13,38 +31,37 @@ export function Method() {
       title="Method"
       lede="Four principles, each with the artifact that proves it. These are not aspirations — every one is visible in a commit history someone else can read, and one of them is about recording the results that went against me."
     >
-      <Stagger className="grid-hair lg:grid-cols-2" depth>
+      <Stagger as="ol" className="method m-0 list-none p-0">
         {principles.map((p, i) => (
-          <div key={p.id} data-cell="" className="flex h-full flex-col px-6 py-6">
-            <div className="mb-3 flex items-baseline gap-3">
-              <span className="t-mono text-[0.78rem]" style={{ color: "var(--mark)" }}>
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <h3 className="t-sub m-0 flex-1">{p.title}</h3>
+          <li key={p.id} data-cell="" className="method-row">
+            <span aria-hidden="true" className="t-mono method-num">
+              {String(i + 1).padStart(2, "0")}
+            </span>
+
+            <div className="method-claim">
+              <h3 className="method-title">{p.title}</h3>
+              <p className="method-body">{p.body}</p>
             </div>
 
-            <p className="mb-5 flex-1 text-[0.95rem] leading-[1.55]" style={{ color: "var(--ink-md)" }}>
-              {p.body}
-            </p>
-
-            <div>
-              <Legend className="mb-2 block">Proven by</Legend>
-              <ul className="m-0 flex list-none flex-col gap-1 p-0">
+            <div className="method-proof">
+              <span className="t-legend method-proof-label">Proven by</span>
+              <ul className="m-0 flex list-none flex-col p-0">
                 {p.provenBy.map((x) => (
                   <li key={x.href}>
                     <a
                       href={x.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="t-mono text-[0.72rem] no-underline hover:underline"
+                      className="method-proof-link"
                     >
-                      {x.label} ↗
+                      <span className="t-mono">{x.label}</span>
+                      <span aria-hidden="true">↗</span>
                     </a>
                   </li>
                 ))}
               </ul>
             </div>
-          </div>
+          </li>
         ))}
       </Stagger>
     </Chapter>

@@ -37,7 +37,7 @@ import type { Formation } from "@/data/types";
  * looking at wallpaper, and wallpaper is what this replaced.
  */
 
-export type FormationName = Formation | "field" | "constellation" | "converge";
+export type FormationName = Formation | "field" | "globe" | "constellation" | "converge";
 
 /** Deterministic, so every reload and every machine draws the same lattice. */
 function rng(seed: number): () => number {
@@ -64,6 +64,7 @@ export interface NodePlan {
 /** How many groups each formation arranges its nodes into. */
 export const GROUPS: Record<FormationName, number> = {
   field: 6,
+  globe: 9,
   stack: 6,
   pipeline: 12,
   crossstack: 7,
@@ -184,6 +185,36 @@ export function place(
       out.x = cx * 17 + plan.jx * 0.38;
       out.y = cy * 11.5 + plan.jy * 0.38;
       out.z = (slab - 0.86) * 19 + plan.jz * 0.5;
+      return;
+    }
+
+    /**
+     * THE GROUND — a surveyed sphere.
+     *
+     * The page is named after ground truth: the samples taken on the
+     * ground to check what was claimed from orbit. So the opening
+     * formation is the thing being surveyed. Nine parallels, each a
+     * ring of stations, and because node `i` joins `i + 1` the edge
+     * list draws the parallels themselves — the graticule is not a
+     * texture laid over a ball, it is the same successor relation that
+     * draws a pipeline two chapters later. The last station of each
+     * ring steps down to the first of the next, which is the one
+     * meridian the traverse actually walks.
+     *
+     * It is not a picture of the Earth and carries no coastlines. A
+     * globe with continents on it is an illustration of a planet; a
+     * sphere of stations is an illustration of a survey, and it turns
+     * into every other shape on the page without anything having to
+     * fade out first.
+     */
+    case "globe": {
+      const lat = ((g + 0.5) / groups - 0.5) * -2.5;
+      const lon = (k / per) * TAU + g * 0.33;
+      const R = 5.7;
+      const ring = Math.cos(lat) * R;
+      out.x = Math.cos(lon) * ring + plan.jx * 0.04;
+      out.y = Math.sin(lat) * R + plan.jy * 0.04;
+      out.z = Math.sin(lon) * ring + plan.jz * 0.04;
       return;
     }
 

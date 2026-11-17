@@ -3,6 +3,8 @@ import type { Scene } from "../types";
 const REPO = "https://github.com/ronitsaha11/TerramindAI";
 const BLOB = `${REPO}/blob/main`;
 const M = "2026-09-20";
+/** Re-counted from the repository on this date. */
+const M2 = "2026-11-13";
 
 /**
  * The specification baseline is pinned to the commit that added it, not
@@ -47,7 +49,7 @@ export const terramind: Scene = {
     "It is not deployed. The nine specification volumes are also no longer on the default branch — they exist only in the commit that added them, which is why the link here is pinned to that SHA rather than to `main`. Until recently this site also said pytest was commented out in CI; that was fixed in August and the claim here was stale, which is exactly the failure the site exists to argue against.",
 
   ownership:
-    "Sole author. All 116 commits, no co-authors, no merged forks.",
+    "Sole author. All 122 commits, no co-authors, no merged forks.",
 
   stack: [
     "Python 3.11",
@@ -133,24 +135,24 @@ export const terramind: Scene = {
   readings: [
     {
       id: "tm-commits",
-      value: "116",
+      value: "122",
       label: "Commits · sole author",
       detail:
         "Every commit on TerramindAI is authored by ronitsaha11. No co-authors, no merges from forks.",
       confidence: "measured",
       samples: [
-        { label: "Contributors → one entry", href: `${REPO}/graphs/contributors`, kind: "api", measuredAt: M },
-        { label: "Commit history, Jul–Aug 2026", href: `${REPO}/commits/main`, kind: "commit", measuredAt: M },
+        { label: "Contributors → one entry", href: `${REPO}/graphs/contributors`, kind: "api", measuredAt: M2 },
+        { label: "Commit history, Jul–Aug 2026", href: `${REPO}/commits/main`, kind: "commit", measuredAt: M2 },
       ],
     },
     {
       id: "tm-files",
-      value: "464",
+      value: "472",
       label: "Tracked source files",
       detail:
         "Blobs in the main tree. It was 562 in August; a cleanup pass removed the rest, and this figure follows the repository rather than the other way round.",
       confidence: "measured",
-      samples: [{ label: "Repository tree", href: REPO, kind: "api", measuredAt: M }],
+      samples: [{ label: "Repository tree", href: REPO, kind: "api", measuredAt: M2 }],
     },
     {
       id: "tm-tests",

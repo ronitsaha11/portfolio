@@ -16,6 +16,8 @@ const FORK = "https://github.com/ronitsaha11/Cartograph";
 const BLOB = `${REPO}/blob/main`;
 const TREE = `${REPO}/tree/main`;
 const M = "2026-09-20";
+/** Re-counted from the repository on this date. */
+const M2 = "2026-11-13";
 
 export const cartograph: Scene = {
   slug: "cartograph",
@@ -29,7 +31,7 @@ export const cartograph: Scene = {
     "Follow a TypeScript click handler across an HTTP boundary into a Python route, through an ORM model, to the database table it writes — with the evidence for every hop attached to the edge.",
 
   status:
-    "v0.1.0 public, milestone M15 accepted. CLI, desktop app, blast radius, structural diff, the GitHub PR reviewer and the MCP server all ship; M16 — explanation over subgraph evidence — is in progress.",
+    "Version 0.1.0. Milestones M00 to M16 are accepted and M17, the public launch, is in progress. One analysis core serves a CLI, a desktop application, an MCP server and a pull-request review workflow.",
 
   problem:
     "Every tool in this category draws a file-level import graph and calls it architecture. Ask one what a checkout button touches and it answers with the files that import each other. That is a lexical fact, and the question was a causal one. The gap between them is where production incidents live — and closing it means partially evaluating dynamically constructed URLs, normalising four route-declaration dialects and resolving ORM models to tables, which are compiler problems no API call can answer.",
@@ -50,7 +52,7 @@ export const cartograph: Scene = {
     "The accuracy figures are upper bounds and the report says so: 24.9% of edges could not be verified from source, and that quarter concentrates where the evidence is weakest rather than falling randomly. Confidence values are uncalibrated priors, not probabilities, and must not be thresholded as if they were — calibration error runs at 0.18 toward under-confidence. Only TypeScript, TSX and Python are extracted. The desktop shell is outside the cargo workspace and so outside `cargo test --workspace`, and its CI job runs on Linux and macOS only, which is the price of keeping the gates buildable without a system webview.",
 
   ownership:
-    "Contributor to a project led by Soumyadeb Tripathy. 57 of 217 commits and 41 of 58 merged pull requests are mine. The analysis engine — parser, resolver, graph and calibration, milestones M00 to M10 — is not mine; milestones M11 to M16 are.",
+    "Contributor to a project led by Soumyadeb Tripathy. 94 of 327 commits and 67 of 95 merged pull requests are mine. The analysis engine — parser, resolver, graph and calibration, milestones M00 to M10 — is not mine; milestones M11 to M16 are.",
 
   contribution: [
     "M11 — the Tauri v2 desktop application: the Rust layout contract, repository lifecycle, the Sigma-over-Graphology renderer and edge evidence inspection",
@@ -136,14 +138,14 @@ export const cartograph: Scene = {
   readings: [
     {
       id: "cg-commits",
-      value: "57 / 217",
+      value: "94 / 327",
       label: "Commits · attributed",
       detail:
         "The interval stays wide. Measured against upstream, which my repository is a fork of and currently identical to.",
       confidence: "attributed",
       samples: [
-        { label: "Contributors — three entries", href: `${REPO}/graphs/contributors`, kind: "api", measuredAt: M },
-        { label: "My commits, filtered", href: `${REPO}/commits/main?author=ronitsaha11`, kind: "commit", measuredAt: M },
+        { label: "Contributors — four entries", href: `${REPO}/graphs/contributors`, kind: "api", measuredAt: M2 },
+        { label: "My commits, filtered", href: `${REPO}/commits/main?author=ronitsaha11`, kind: "commit", measuredAt: M2 },
       ],
     },
     {
@@ -160,13 +162,13 @@ export const cartograph: Scene = {
     },
     {
       id: "cg-prs",
-      value: "41 / 58",
+      value: "67 / 95",
       label: "Merged pull requests",
       detail:
         "Every milestone I own landed as a reviewed pull request with a gate, not as a direct push.",
       confidence: "attributed",
       samples: [
-        { label: "Merged PRs, filtered to me", href: `${REPO}/pulls?q=is%3Apr+is%3Amerged+author%3Aronitsaha11`, kind: "api", measuredAt: M },
+        { label: "Merged PRs, filtered to me", href: `${REPO}/pulls?q=is%3Apr+is%3Amerged+author%3Aronitsaha11`, kind: "api", measuredAt: M2 },
       ],
     },
     {
