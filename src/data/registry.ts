@@ -22,5 +22,5 @@ export const registry = {
   decisions: scenes.reduce((n, s) => n + s.decisions.length, 0),
   capabilities: capabilities.reduce((n, c) => n + c.items.length, 0),
   /** Languages that appear in shipped code, not in a tutorial. */
-  languages: 5,
+  languages: 6,
 } as const;

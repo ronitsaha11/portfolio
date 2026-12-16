@@ -4,6 +4,8 @@ import { useCallback, useEffect, useRef, type ReactElement } from "react";
 import { paintPlate, plateStage, releasePlate } from "@/lib/plate";
 import type { Scene } from "@/data/types";
 import { PratibimbArt } from "./art/pratibimb";
+import { ChronicledbArt } from "./art/chronicledb";
+import { FurnitureopsArt } from "./art/furnitureops";
 import { CartographArt } from "./art/cartograph";
 import { TerramindArt } from "./art/terramind";
 import { FridayArt } from "./art/friday";
@@ -13,7 +15,7 @@ import { EcoshareArt } from "./art/ecoshare";
 /**
  * THE PLATE — the drawn half of a case study.
  *
- * Six systems, six drawings, and none of them is a card with a logo on
+ * One drawing per system, and none of them is a card with a logo on
  * it. Each one shows the single thing its project is actually about: a
  * value becoming a placeholder, a call crossing a language boundary, a
  * raster becoming a polygon, the line between shared code and mine, a
@@ -61,6 +63,22 @@ export const PLATES: Record<string, PlateMeta> = {
     note: "Read the two cards across the gate. The shape of every field survives the crossing; not one identifying character does.",
     hard: 3,
     Art: PratibimbArt,
+  },
+  chronicledb: {
+    title: "One record, from command to recovery",
+    note: "A command becomes events with time handed in. One event becomes a record — the real header layout — and crosses the line between appended and promised. Below, segments survive a crash and replay rebuilds the state.",
+    hard: 8,
+    detail: {
+      3: "Bytes 16 onward of every record are exactly the canonical encoding the chain is hashed over, so storage and hashing use one representation.",
+      5: "sync: one fsync per append · batch: every 1,024 records by default · os: only when a segment rolls — which, after the power-cut finding, it now always syncs.",
+    },
+    Art: ChronicledbArt,
+  },
+  furnitureops: {
+    title: "The last chair, two buyers",
+    note: "Two buyers reach for the last item and one of them retries. The retry is dropped before it is queued; at the row lock one buyer gets the chair and the other is told no.",
+    hard: 4,
+    Art: FurnitureopsArt,
   },
   cartograph: {
     title: "One relationship, all the way down",

@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 /**
  * The drawing kit every plate is made from.
  *
- * Six diagrams, one hand. A plate that invents its own box, its own
+ * One hand for every diagram. A plate that invents its own box, its own
  * arrow and its own label size is a plate from a different site, so
  * the vocabulary is fixed here and a diagram is only an arrangement of
  * it: a `Box` is a part of a system, a `Wire` is something passing

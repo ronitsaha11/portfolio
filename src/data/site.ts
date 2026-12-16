@@ -16,7 +16,7 @@ export const site = {
     "I design and build the layers between a model and a person — transactional backends, on-device perception, cross-language static analysis. The architecture is written down before the code, and every figure on this page links to the artifact it was measured from.",
 
   role: "Full-stack & systems engineer",
-  disciplines: ["Backend", "Systems", "Geospatial", "Privacy engineering", "Android"],
+  disciplines: ["Backend", "Storage systems", "Geospatial", "Privacy engineering", "Android"],
 
   /**
    * Ground truth is the remote-sensing term for measured reality — the
@@ -25,7 +25,7 @@ export const site = {
    * against what produced it.
    */
   description:
-    "Ronit Saha is a full-stack and systems engineer building privacy-preserving perception, cross-language static analysis and geospatial platforms. Every figure on this site links to the code that produced it.",
+    "Ronit Saha is a full-stack and systems engineer building privacy-preserving perception, deterministic storage, cross-language static analysis and geospatial platforms. Every figure on this site links to the code that produced it.",
 
   education: "B.Tech Computer Science · Lovely Professional University",
   location: "Jalandhar, India",

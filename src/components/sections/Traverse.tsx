@@ -41,10 +41,17 @@ import { traverse } from "@/data/traverse";
  */
 
 const PW = 1000;
-const PH = 210;
+const PH = 224;
 const PAD_X = 36;
 const BASE = 168;
 const STEP = 30;
+
+/** "Aug–Dec 2026" → "Aug 2026"; a single date is left alone. */
+function tick(date: string): string {
+  const [start = date] = date.split("–");
+  const year = date.match(/\d{4}$/)?.[0];
+  return year && !/\d{4}$/.test(start) ? `${start} ${year}` : start;
+}
 
 function Profile() {
   const n = traverse.length;
@@ -77,8 +84,12 @@ function Profile() {
               className="trav-mark"
               style={{ fill: `var(--el-${s.depth})` }}
             />
-            <text x={x(i)} y={BASE + 30} textAnchor="middle" className="trav-date">
-              {s.date}
+            {/* The tick carries where the station STARTS — "Aug–Dec 2026"
+                reads as "Aug 2026" — and alternate ticks drop to a second
+                row. Twelve full ranges side by side ran into each other;
+                the full range is in the list directly below. */}
+            <text x={x(i)} y={BASE + 30 + (i % 2) * 13} textAnchor="middle" className="trav-date">
+              {tick(s.date)}
             </text>
           </g>
         ))}

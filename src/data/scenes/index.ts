@@ -1,4 +1,6 @@
 import { pratibimb } from "./pratibimb";
+import { chronicledb } from "./chronicledb";
+import { furnitureops } from "./furnitureops";
 import { cartograph } from "./cartograph";
 import { terramind } from "./terramind";
 import { stealthFriday } from "./stealthFriday";
@@ -17,8 +19,10 @@ import type { Scene } from "../types";
  */
 export const scenes: Scene[] = [
   pratibimb,
+  chronicledb,
   cartograph,
   terramind,
+  furnitureops,
   stealthFriday,
   healthtrack,
   ecoshare,
@@ -30,5 +34,5 @@ export const supportingScenes: Scene[] = scenes.filter((s) => s.tier === "suppor
 export const sceneBySlug = (slug: string): Scene | undefined =>
   scenes.find((s) => s.slug === slug);
 
-export { pratibimb, cartograph, terramind, stealthFriday, healthtrack, ecoshare };
+export { pratibimb, chronicledb, cartograph, terramind, furnitureops, stealthFriday, healthtrack, ecoshare };
 export { terramindSource } from "./terramind";

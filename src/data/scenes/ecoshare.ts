@@ -6,7 +6,7 @@ const M = "2026-09-20";
 
 export const ecoshare: Scene = {
   slug: "ecoshare",
-  sceneNumber: 6,
+  sceneNumber: 8,
   name: "EcoShare",
   subtitle: "Surplus food redistribution · team project",
   category: "Full-stack · Team",

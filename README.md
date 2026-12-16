@@ -25,7 +25,7 @@ Every number on this site must link to the artifact it was measured from.
 pnpm verify:links
 ```
 
-`scripts/verify-links.mjs` requests all 103 evidence links and fails on anything that is not a
+`scripts/verify-links.mjs` requests all 128 evidence links and fails on anything that is not a
 200. The first gate proves a figure *has* an artifact; only the second proves the artifact is
 still there, and the difference is not academic:
 
@@ -266,11 +266,13 @@ of viewport heights. Measured at 1440×900:
 | | screens | acts |
 |---|---|---|
 | PratiBimb | 6.4 | 7 |
+| ChronicleDB | 6.1 | 7 |
 | Cartograph | 5.7 | 7 |
 | TerraMind | 5.6 | 7 |
+| FurnitureOps | 3.9 | 5 |
 | Stealth F.R.I.D.A.Y. | 3.8 | 5 |
 | HealthTrack · EcoShare | 3.6 | 5 |
-| **whole page** | **44.8** | |
+| **whole page** | **58.3** | |
 
 The beat was a third of a viewport and is now a quarter. At a third the six case studies came to
 thirty thousand pixels between them and there were stretches where the only thing changing was
@@ -339,10 +341,12 @@ accessibility tree cannot be reached by a virtual cursor at all.
 ## The plates
 
 Every case study has a drawn half: one diagram per system, beside the acts, showing the single
-thing that project is about. PratiBimb's is what crosses the gate; Cartograph's is one
+thing that project is about. PratiBimb's is what crosses the gate; ChronicleDB's is one record,
+from its real 28-byte header to a torn tail cut back on recovery; Cartograph's is one
 relationship followed from a TypeScript function to a database table; TerraMind's is a raster
-becoming a polygon; Stealth F.R.I.D.A.Y.'s is the line between shared code and mine;
-HealthTrack's is a schedule surviving a reboot; EcoShare's is a listing with exactly one claim.
+becoming a polygon; FurnitureOps' is the last item in stock and two buyers; Stealth
+F.R.I.D.A.Y.'s is the line between shared code and mine; HealthTrack's is a schedule surviving a
+reboot; EcoShare's is a listing with exactly one claim.
 
 **A plate has no clock.** The case study already has one number and one cursor derived from it —
 the stage the walk is on. The ladder is lit from that cursor and so is the lattice, so the
@@ -509,16 +513,21 @@ because a single pass on a laptop is worthless.
 Measured on this machine against `pnpm start`, and reported **twice**, because the two numbers
 answer different questions.
 
-**Current build** — 2026-11-13, median of 5, Lighthouse's headless Chrome against `pnpm start`:
+**Current build** — 2026-12-17, median of 3, Lighthouse's headless Chrome against `pnpm start`:
 
 | Category | Score |
 |---|---|
 | Accessibility | **100** (night) · **100** (day, re-run with the stored pass) |
 | Best Practices | **100** |
 | SEO | **100** |
-| Performance | 89 median, range 87–89 |
+| Performance | 86 median, range 86–96 |
 
-LCP 3.31 s · **TBT 70 ms** (range 64–91) · CLS 0.024.
+LCP 3.61 s · **TBT 109 ms** (range 77–116) · CLS 0.024.
+
+Down from 89 a month earlier, and the reason is not hidden: the page gained two case studies
+and fourteen screens. Every act of every system is in the document from the first byte — that
+is what keeps the page complete for a screen reader and with scripting off — so a longer record
+is a larger DOM to style and lay out.
 
 The figures below are the earlier passes, kept because they explain how the page got here.
 
@@ -678,3 +687,20 @@ Two smaller findings from the same pass, both found by a test rather than by loo
 - **Twelve stage ticks across a phone are eighteen pixels each.** Below what a thumb can hit and
   below what the accessibility audit allows. On a phone the ticks are a readout and the two
   arrows beside them are the controls.
+
+### And it happened again, one month later
+
+The next refresh, on 2026-12-17, found the same failure in a different place. *Reading the code*
+quotes eleven lines of TerraMind's `unit_of_work.py` with their real line numbers, and in November
+the file gained a `try`/`finally` so the session closes even when the rollback itself fails. The
+link went to `main`, `main` still resolved, and the page went on quoting two lines that no longer
+existed. The excerpt is now the current file, it names the commit it was read at, and the link is
+pinned to that commit — the same rule TerraMind's specification link already followed, applied to
+the one place on the page that most needed it.
+
+A refresh is also where a claim can be wrong in the other direction. FurnitureOps' README
+describes a single writer: every stock decrement through one row-locking database function. The
+code at the pinned commit has two — that function behind the queue, and a route that decrements
+with its own compare-and-set. The case study describes the code, and says where the two part
+company.
+

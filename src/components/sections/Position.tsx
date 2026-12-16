@@ -37,6 +37,12 @@ export function Position() {
             &ldquo;can I write down the decision so the next person does not have to guess.&rdquo;
           </p>
           <p className="measure text-[1.02rem]" style={{ color: "var(--ink-md)" }}>
+            The two most recent systems are mine alone, and they ask the same question from opposite
+            ends: what does a system still owe you after a crash, a retry or a second buyer?
+            ChronicleDB answers it for a log on a disk that loses power; FurnitureOps answers it for
+            the last item in stock.
+          </p>
+          <p className="measure text-[1.02rem]" style={{ color: "var(--ink-md)" }}>
             I work specification-first: write the architecture down, decompose it into small phases,
             and keep the history readable enough that a stranger could follow the reasoning. Slower
             for a day, considerably faster after that.

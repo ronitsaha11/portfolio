@@ -35,6 +35,8 @@ const SYSTEMS: [needle: string, name: string][] = [
   ["/pratibimb", "PratiBimb"],
   ["/ecobites", "EcoBites"],
   ["/portfolio", "This site"],
+  ["/ChronicleDB", "ChronicleDB"],
+  ["/FurnitureOps", "FurnitureOps"],
 ];
 
 function systemOf(href: string): string {

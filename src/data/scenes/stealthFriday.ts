@@ -5,7 +5,7 @@ const M = "2026-09-20";
 
 export const stealthFriday: Scene = {
   slug: "stealth-friday",
-  sceneNumber: 4,
+  sceneNumber: 6,
   name: "Stealth F.R.I.D.A.Y",
   subtitle: "Local-first voice agent · dashboard and automation layer",
   category: "Agents · Local-first",

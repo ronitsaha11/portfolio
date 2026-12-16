@@ -9,6 +9,8 @@ const SF = "https://github.com/ronitsaha11/Stealth-FRIDAY/blob/main";
 const EB = "https://github.com/ronitsaha11/ecobites-food-waste-management/blob/main/backend/src/main/java/com/foodwaste/app";
 const CG = "https://github.com/Rexy-5097/cartograph";
 const PB = "https://github.com/ronitsaha11/pratibimb";
+const CDB = "https://github.com/ronitsaha11/ChronicleDB/blob/ea1b6339b72d1bea9c410672d3ef595fbe53bc18";
+const FO = "https://github.com/ronitsaha11/FurnitureOps/blob/2efbe37e92d2f241b175a344628404deb9871006";
 
 /**
  * Only technologies that appear in code Ronit wrote. Every item links to
@@ -96,6 +98,20 @@ export const capabilities: Capability[] = [
     ],
   },
   {
+    group: "Storage & concurrency",
+    items: [
+      { name: "Segmented log", note: "CRC32C framing, sparse index", href: `${CDB}/log/record.go` },
+      { name: "Torn-tail recovery", note: "truncate and report", href: `${CDB}/log/recovery.go` },
+      { name: "Snapshots", note: "temp file, rename, dir sync", href: `${CDB}/log/snapshot.go` },
+      { name: "Deterministic simulation", note: "seeded, crashable FS", href: `${CDB}/sim/fs.go` },
+      { name: "Seed minimisation", note: "shortest failing run", href: `${CDB}/internal/devtools/harness/run.go` },
+      { name: "Power-cut testing", note: "ext4 and xfs, real disk", href: `${CDB}/scripts/powercut.sh` },
+      { name: "Row locks", note: "SELECT … FOR UPDATE", href: `${FO}/supabase/atomic_stock_rpc.sql` },
+      { name: "Idempotency keys", note: "retry is a no-op", href: `${FO}/src/lib/idempotency.ts` },
+      { name: "Queue worker", note: "retry, breaker, DLQ", href: `${FO}/scripts/inventory-worker.ts` },
+    ],
+  },
+  {
     group: "Privacy & on-device ML",
     items: [
       { name: "Security invariants", note: "25, frozen, ADR-gated", href: `${PB}/blob/main/docs/security/security-invariants.md` },
@@ -119,6 +135,8 @@ export const capabilities: Capability[] = [
       { name: "Quality gates", note: "QG-01..06, signed or not", href: `${PB}/tree/main/agentos/gates` },
       { name: "Pre-registered spikes", note: "criteria before data", href: `${PB}/tree/main/artifacts/experiments` },
       { name: "clippy -D warnings", note: "the same gates CI runs", href: `${CG}/blob/main/Makefile` },
+      { name: "Import gate", note: "no clock in the core", href: `${CDB}/scripts/check-determinism.sh` },
+      { name: "Taskfile", note: "one command per claim", href: `${CDB}/Taskfile.yml` },
     ],
   },
 ];

@@ -4,7 +4,7 @@ const REPO = "https://github.com/ronitsaha11/TerramindAI";
 const BLOB = `${REPO}/blob/main`;
 const M = "2026-09-20";
 /** Re-counted from the repository on this date. */
-const M2 = "2026-11-13";
+const M3 = "2026-12-17";
 
 /**
  * The specification baseline is pinned to the commit that added it, not
@@ -18,17 +18,16 @@ const SPECS = `${REPO}/tree/${SPEC_COMMIT}/docs/living-earth/specifications`;
 
 export const terramind: Scene = {
   slug: "terramind",
-  sceneNumber: 3,
+  sceneNumber: 4,
   name: "TerraMind AI",
-  subtitle: "Earth intelligence platform",
+  subtitle: "Natural-language questions, answered by PostGIS",
   category: "Geospatial · Platform",
   tier: "flagship",
   oneLiner:
-    "Satellite scenes in, segmented geometry and spectral statistics out — with a job platform underneath so nothing blocks a request.",
+    "Ask \"show hospitals within 2 km of Lalbagh Botanical Gardens\" and get real features from your own datasets, computed by PostGIS and drawn on a map. The model only interprets the question; it never writes SQL or computes a result.",
 
   status:
-    "Not deployed. Ruff, mypy and pytest all gate a push since August 2026; the specification volumes have been removed from the default branch and survive only in history."
-,
+    "Not deployed; it runs from a clean checkout. The natural-language nearby query has been exercised live end to end and matched an independent PostGIS query feature for feature; contains and intersects are wired and tested but not yet exercised against the live model.",
 
   problem:
     "Running a segmentation model over a satellite scene takes minutes, not milliseconds. Any design that treats it as a request/response call is broken before it ships: the request times out, the work is lost, and there is no record that it ever happened. The real problem was never the model — it was everything around it.",
@@ -37,7 +36,7 @@ export const terramind: Scene = {
     "A unit of work either completes and is recorded, or it fails and is recorded. There is no third state where analysis happened but nothing knows about it.",
 
   approach:
-    "The backend is layered strictly by responsibility. Routers hold no logic; they call services, services call repositories, and nine repositories sit behind a single Unit of Work that hands every one of them the same async session — so a request commits as one transaction or rolls back as one. Long work never runs inline: it is dispatched to Celery, tracked as a database row through a job lifecycle, and its result is written back with a lineage record attached. External services — the STAC catalogue, the tile server, the segmentation model — each sit behind a base interface, so adding a second provider is a registration rather than a rewrite. The client is a MapLibre globe with a deck.gl overlay, a store per domain, and an adapter between the two so interaction handling reaches into neither.",
+    "The backend is layered strictly by responsibility. Routers hold no logic; they call services, services call repositories, and nine repositories sit behind a single Unit of Work that hands every one of them the same async session — so a request commits as one transaction or rolls back as one. Long work never runs inline: it is dispatched to Celery, tracked as a database row through a job lifecycle, and its result is written back with a lineage record attached. External services — the STAC catalogue, the tile server, the segmentation model — each sit behind a base interface, so adding a second provider is a registration rather than a rewrite. Since November the front door is a question: Gemini turns it into a SpatialIntent — a closed schema of nearby, contains or intersects, capped at 50 km — and is shown dataset names, counts and category names, never the features. Resolving the place, checking the category and running ST_DWithin, ST_Contains or ST_Intersects all happen in deterministic backend code, and an ambiguous place name returns candidates instead of a guess.",
 
   hardPart: {
     title: "Making a job something the database knows about",
@@ -46,13 +45,13 @@ export const terramind: Scene = {
   },
 
   limitation:
-    "It is not deployed. The nine specification volumes are also no longer on the default branch — they exist only in the commit that added them, which is why the link here is pinned to that SHA rather than to `main`. Until recently this site also said pytest was commented out in CI; that was fixed in August and the claim here was stale, which is exactly the failure the site exists to argue against.",
+    "It is not deployed. Only the nearby query has been exercised against the live model; contains and intersects are covered by tests alone. Raster indices, scene search and the Celery job tasks are tested with their external services mocked and have not run live in this release. GeoJSON import has no automated test, the map interface has none either, and satellite scene search exists in the API but not yet in the map. The specification volumes are no longer on the default branch, which is why that link is pinned to a commit.",
 
   ownership:
-    "Sole author. All 122 commits, no co-authors, no merged forks.",
+    "Sole author. All 144 commits, no co-authors, no merged forks.",
 
   stack: [
-    "Python 3.11",
+    "Python 3.13",
     "FastAPI",
     "SQLAlchemy (async)",
     "PostgreSQL + PostGIS",
@@ -60,6 +59,7 @@ export const terramind: Scene = {
     "Redis",
     "Alembic",
     "PyTorch",
+    "Google Gemini",
     "React 19",
     "TypeScript",
     "deck.gl 9",
@@ -135,24 +135,24 @@ export const terramind: Scene = {
   readings: [
     {
       id: "tm-commits",
-      value: "122",
+      value: "144",
       label: "Commits · sole author",
       detail:
         "Every commit on TerramindAI is authored by ronitsaha11. No co-authors, no merges from forks.",
       confidence: "measured",
       samples: [
-        { label: "Contributors → one entry", href: `${REPO}/graphs/contributors`, kind: "api", measuredAt: M2 },
-        { label: "Commit history, Jul–Aug 2026", href: `${REPO}/commits/main`, kind: "commit", measuredAt: M2 },
+        { label: "Contributors → one entry", href: `${REPO}/graphs/contributors`, kind: "api", measuredAt: M3 },
+        { label: "Commit history, Jul–Dec 2026", href: `${REPO}/commits/main`, kind: "commit", measuredAt: M3 },
       ],
     },
     {
       id: "tm-files",
-      value: "472",
+      value: "475",
       label: "Tracked source files",
       detail:
         "Blobs in the main tree. It was 562 in August; a cleanup pass removed the rest, and this figure follows the repository rather than the other way round.",
       confidence: "measured",
-      samples: [{ label: "Repository tree", href: REPO, kind: "api", measuredAt: M2 }],
+      samples: [{ label: "Repository tree", href: REPO, kind: "api", measuredAt: M3 }],
     },
     {
       id: "tm-tests",
@@ -236,9 +236,22 @@ export const terramind: Scene = {
   confidence: "measured",
 };
 
+/**
+ * The commit the excerpt below was read from.
+ *
+ * PINNED, AND THE REASON IS THIS VERY SECTION. It used to link to
+ * `main`, and in November the file changed underneath it: `__aexit__`
+ * gained a try/finally so the session closes even when rollback itself
+ * fails. Every link stayed green and the page went on quoting lines
+ * that no longer existed. A quotation is a claim about a particular
+ * version of a file, so it links to that version.
+ */
+const SOURCE_COMMIT = "3bde471c07511810790f12e6653e8f5d5485a837";
+
 export const terramindSource = {
   path: "apps/backend/src/unit_of_work.py",
-  href: `${BLOB}/apps/backend/src/unit_of_work.py`,
+  href: `${REPO}/blob/${SOURCE_COMMIT}/apps/backend/src/unit_of_work.py#L18-L57`,
+  commit: SOURCE_COMMIT.slice(0, 7),
   /**
    * Verbatim, with the real line numbers. An earlier version of this
    * section paraphrased the file and numbered the lines from memory:
@@ -269,11 +282,17 @@ export const terramindSource = {
     },
     { n: 49, code: "        if self.session:", note: null },
     {
-      n: 50,
-      code: "            if exc_type is not None:",
-      note: "Exit rolls back on any exception and always closes — the caller cannot leak a session by forgetting.",
+      n: 53,
+      code: "            try:",
+      note: "Added in November. Before it, a rollback that failed — a connection dropped mid-request — skipped the close, and the connection never went back to the pool cleanly.",
     },
-    { n: 51, code: "                await self.rollback()", note: null },
-    { n: 52, code: "            await self.session.close()", note: null },
+    { n: 54, code: "                if exc_type is not None:", note: null },
+    { n: 55, code: "                    await self.rollback()", note: null },
+    {
+      n: 56,
+      code: "            finally:",
+      note: "Exit rolls back on any exception and closes whatever happened to the rollback — the caller cannot leak a session by forgetting, and now not by failing either.",
+    },
+    { n: 57, code: "                await self.session.close()", note: null },
   ],
 };

@@ -71,7 +71,7 @@ export const GROUPS: Record<FormationName, number> = {
   orbit: 5,
   ledger: 5,
   mesh: 5,
-  constellation: 6,
+  constellation: 8,
   converge: 1,
 };
 
@@ -328,10 +328,12 @@ export function place(
 
     /**
      * CONSTELLATION — one cluster per system, the index of the work.
-     * Six clusters, six systems, and the count is not a coincidence.
+     * One cluster per system — eight — and the count is not a
+     * coincidence. The spacing shrinks as clusters are added, so the
+     * index keeps the same overall width it was framed for.
      */
     case "constellation": {
-      const cx = (g - (groups - 1) / 2) * 3.9;
+      const cx = (g - (groups - 1) / 2) * (19.5 / Math.max(1, groups - 1));
       const cy = (g % 2 === 0 ? 1 : -1) * 1.5;
       const a = (k / per) * TAU + plan.phase;
       const r = 0.5 + plan.rank * 1.25;

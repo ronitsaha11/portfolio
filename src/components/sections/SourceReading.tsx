@@ -101,13 +101,13 @@ export function SourceReading() {
       id="source"
       station="11"
       title="Reading the code"
-      lede="One real file from TerraMind, with the reasoning attached. Nothing here is simplified for the page — the line numbers are the file's own, and the link goes to the same lines."
+      lede="One real file from TerraMind, with the reasoning attached. Nothing here is simplified for the page — the line numbers are the file's own, and the link goes to those lines at the commit they were read from."
     >
       <Reveal>
         <div className="plate src overflow-hidden">
           <div className="src-head">
             <span className="t-mono src-path">{terramindSource.path}</span>
-            <Legend>Python · TerraMind AI</Legend>
+            <Legend>Python · TerraMind AI · at {terramindSource.commit}</Legend>
           </div>
 
           <div className="src-scroll" data-instrument="">

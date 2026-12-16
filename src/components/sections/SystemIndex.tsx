@@ -203,13 +203,17 @@ function SupportingCard({ scene }: { scene: Scene }) {
   );
 }
 
+/** Counts in the lede are derived, and set as words because they open a sentence. */
+const WORDS = ["None", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
+const words = (n: number) => WORDS[n] ?? String(n);
+
 export function SystemIndex() {
   return (
     <Chapter
       id="systems"
       station="02"
       title="Selected systems"
-      lede="Six, in two tiers. The three at the top have an architecture worth several screens and get one each; the three below are real work that does not need that much room. Every one states what is wrong with it."
+      lede={`${words(flagshipScenes.length + supportingScenes.length)}, in two tiers. The ${words(flagshipScenes.length).toLowerCase()} at the top have an architecture worth several screens and get one each; the ${words(supportingScenes.length).toLowerCase()} below are real work that does not need that much room. Every one states what is wrong with it.`}
     >
       <Stagger className="flex flex-col" step={STAGGER.normal}>
         {flagshipScenes.map((s) => (
@@ -219,7 +223,7 @@ export function SystemIndex() {
 
       <div className="mt-14">
         <Legend className="mb-4 block">Also in the record</Legend>
-        <Stagger className="grid-hair sm:grid-cols-3" step={STAGGER.tight} depth>
+        <Stagger className="grid-hair sm:grid-cols-2 xl:grid-cols-4" step={STAGGER.tight} depth>
           {supportingScenes.map((s) => (
             <SupportingCard key={s.slug} scene={s} />
           ))}

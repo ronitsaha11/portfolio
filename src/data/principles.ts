@@ -4,6 +4,7 @@ const TM = "https://github.com/ronitsaha11/TerramindAI";
 const HT = "https://github.com/ronitsaha11/HealthTrack";
 const PB = "https://github.com/ronitsaha11/pratibimb";
 const CG = "https://github.com/Rexy-5097/cartograph";
+const CDB = "https://github.com/ronitsaha11/ChronicleDB/blob/ea1b6339b72d1bea9c410672d3ef595fbe53bc18";
 
 /** TerraMind's specification baseline, pinned — see scenes/terramind.ts. */
 const TM_SPECS = `${TM}/tree/9a623cb535e66f5d210879bdc776968d3278a17f/docs/living-earth/specifications`;
@@ -18,6 +19,7 @@ export const principles: Principle[] = [
       { label: "unit_of_work.py", href: `${TM}/blob/main/apps/backend/src/unit_of_work.py` },
       { label: "ai/registry.py", href: `${TM}/blob/main/apps/backend/src/ai/registry.py` },
       { label: "ADR-0007 — no model in the graph", href: `${CG}/blob/main/docs/adr/ADR-0007-no-llm-graph-construction.md` },
+      { label: "check-determinism.sh — no clock in the core", href: `${CDB}/scripts/check-determinism.sh` },
     ],
   },
   {
@@ -47,7 +49,8 @@ export const principles: Principle[] = [
     provenBy: [
       { label: "agentos/state.md — the amber register", href: `${PB}/blob/main/agentos/state.md` },
       { label: "Confidence policy — priors, not probabilities", href: `${CG}/blob/main/docs/benchmarks/m08-confidence-policy.md` },
-      { label: "122 commits, phase-tagged", href: `${TM}/commits/main` },
+      { label: "M5 — the 3.2× that was really 1.35×", href: `${CDB}/docs/decisions/m5-kafka-comparison.md` },
+      { label: "144 commits, phase-tagged", href: `${TM}/commits/main` },
     ],
   },
 ];

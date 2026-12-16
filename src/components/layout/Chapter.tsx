@@ -5,6 +5,7 @@ import { useScrollParallax } from "@/hooks/useScrollParallax";
 import { RevealText } from "@/components/primitives/Reveal";
 import { POSES, type LatticePose } from "@/components/lattice/state";
 import { cn } from "@/lib/cn";
+import { chapterById } from "@/data/site";
 import type { ReactNode } from "react";
 
 /**
@@ -46,6 +47,12 @@ export function Chapter({
   headingLevel?: 2 | 3;
 }) {
   const ref = useLatticeChapter<HTMLElement>(id, pose ?? POSES[id]);
+  // The numeral comes from the chapter list, not from the caller.
+  // Every section used to type its own, and adding two systems to
+  // the page would have left five of them counting from the wrong
+  // place. The prop survives only as a fallback for an id the list
+  // does not know.
+  const numeral = chapterById(id)?.station ?? stationLabel;
   // The numeral travels against the page. It is the one element on the
   // site allowed to disagree with the scroll, which is what makes the
   // margin read as a separate plane from the column.
@@ -62,7 +69,7 @@ export function Chapter({
       <div data-column="" className={cn(full ? "w-full" : "mx-auto max-w-[var(--content-max)]")}>
         <div className="mb-8 grid gap-x-8 gap-y-3 md:grid-cols-[auto_1fr] md:items-baseline">
           <span ref={station} aria-hidden="true" className="t-station block">
-            {stationLabel}
+            {numeral}
           </span>
 
           <div className="min-w-0">

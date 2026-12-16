@@ -17,11 +17,11 @@ const BLOB = `${REPO}/blob/main`;
 const TREE = `${REPO}/tree/main`;
 const M = "2026-09-20";
 /** Re-counted from the repository on this date. */
-const M2 = "2026-11-13";
+const M3 = "2026-12-17";
 
 export const cartograph: Scene = {
   slug: "cartograph",
-  sceneNumber: 2,
+  sceneNumber: 3,
   name: "Cartograph",
   subtitle: "Architectural intelligence engine",
   category: "Static analysis · Graphs",
@@ -52,7 +52,7 @@ export const cartograph: Scene = {
     "The accuracy figures are upper bounds and the report says so: 24.9% of edges could not be verified from source, and that quarter concentrates where the evidence is weakest rather than falling randomly. Confidence values are uncalibrated priors, not probabilities, and must not be thresholded as if they were — calibration error runs at 0.18 toward under-confidence. Only TypeScript, TSX and Python are extracted. The desktop shell is outside the cargo workspace and so outside `cargo test --workspace`, and its CI job runs on Linux and macOS only, which is the price of keeping the gates buildable without a system webview.",
 
   ownership:
-    "Contributor to a project led by Soumyadeb Tripathy. 94 of 327 commits and 67 of 95 merged pull requests are mine. The analysis engine — parser, resolver, graph and calibration, milestones M00 to M10 — is not mine; milestones M11 to M16 are.",
+    "Contributor to a project led by Soumyadeb Tripathy. 97 of 663 commits and 68 of 168 merged pull requests are mine. The analysis engine — parser, resolver, graph and calibration, milestones M00 to M10 — is not mine; milestones M11 to M16 are.",
 
   contribution: [
     "M11 — the Tauri v2 desktop application: the Rust layout contract, repository lifecycle, the Sigma-over-Graphology renderer and edge evidence inspection",
@@ -61,6 +61,8 @@ export const cartograph: Scene = {
     "M14 — the GitHub Action that renders an architecture review as Markdown and posts it on pull requests",
     "M15 — the MCP server over stdio, the session authorization boundary, and extracting trace traversal into the graph crate",
     "M16 — the ASK boundary: the evidence bundle, the degraded answer with no model, tracing-layer redaction, the per-repository opt-in and credential boundary, and the provider transport seam",
+    "M17 — the published documentation site at cartograph.co.in, and the pass that made every published figure traceable to a committed artifact or said that it was not",
+    "The parser's syntax-tree walk rewritten without recursion, and the explorer's graph readability and impact-analysis view",
   ],
 
   stack: [
@@ -138,14 +140,14 @@ export const cartograph: Scene = {
   readings: [
     {
       id: "cg-commits",
-      value: "94 / 327",
+      value: "97 / 663",
       label: "Commits · attributed",
       detail:
         "The interval stays wide. Measured against upstream, which my repository is a fork of and currently identical to.",
       confidence: "attributed",
       samples: [
-        { label: "Contributors — four entries", href: `${REPO}/graphs/contributors`, kind: "api", measuredAt: M2 },
-        { label: "My commits, filtered", href: `${REPO}/commits/main?author=ronitsaha11`, kind: "commit", measuredAt: M2 },
+        { label: "Contributors — five entries", href: `${REPO}/graphs/contributors`, kind: "api", measuredAt: M3 },
+        { label: "My commits, filtered", href: `${REPO}/commits/main?author=ronitsaha11`, kind: "commit", measuredAt: M3 },
       ],
     },
     {
@@ -162,13 +164,13 @@ export const cartograph: Scene = {
     },
     {
       id: "cg-prs",
-      value: "67 / 95",
+      value: "68 / 168",
       label: "Merged pull requests",
       detail:
         "Every milestone I own landed as a reviewed pull request with a gate, not as a direct push.",
       confidence: "attributed",
       samples: [
-        { label: "Merged PRs, filtered to me", href: `${REPO}/pulls?q=is%3Apr+is%3Amerged+author%3Aronitsaha11`, kind: "api", measuredAt: M2 },
+        { label: "Merged PRs, filtered to me", href: `${REPO}/pulls?q=is%3Apr+is%3Amerged+author%3Aronitsaha11`, kind: "api", measuredAt: M3 },
       ],
     },
     {
